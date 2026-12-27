@@ -1,0 +1,1771 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>你的胃属于哪片江湖 · 12大菜系96道菜深度测胃</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;700;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-main: #15100D;
+      --bg-card: #221A14;
+      --bg-sub: #2C221B;
+      --divider: rgba(232, 184, 109, 0.14);
+      --accent-red: #D94E28;
+      --accent-gold: #E8B86D;
+      --text-main: #F7EFE6;
+      --text-sub: #A8988A;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: #0B0806;
+      color: var(--text-main);
+      font-family: system-ui, -apple-system, 'PingFang SC', 'Helvetica Neue', sans-serif;
+      touch-action: manipulation;
+      overscroll-behavior-y: none;
+    }
+
+    .font-serif-cn {
+      font-family: 'Noto Serif SC', 'Songti SC', 'STSong', Georgia, serif;
+    }
+
+    /* 桌面端居中手机容器，移动端全屏 */
+    #app-frame {
+      width: 100%;
+      max-width: 430px;
+      min-height: 100dvh;
+      margin: 0 auto;
+      background-color: var(--bg-main);
+      position: relative;
+      overflow-x: hidden;
+      display: flex;
+      flex-direction: column;
+      padding-top: env(safe-area-inset-top);
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+
+    @media (min-width: 480px) {
+      body {
+        padding: 18px 0;
+        background: radial-gradient(circle at 50% 0%, #241913 0%, #0B0806 70%);
+      }
+      #app-frame {
+        min-height: calc(100dvh - 36px);
+        border-radius: 28px;
+        border: 1px solid rgba(232, 184, 109, 0.18);
+        box-shadow: 0 24px 70px rgba(0, 0, 0, 0.78), 0 0 0 1px rgba(255, 255, 255, 0.03) inset;
+      }
+    }
+
+    /* 隐藏滚动条但保留横向滑动 */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* 菜品卡片选中动效 */
+    .dish-card {
+      background: var(--bg-card);
+      border: 1.5px solid rgba(232, 184, 109, 0.14);
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .dish-card:active {
+      transform: scale(0.97);
+    }
+    .dish-card.selected {
+      border-color: var(--accent-gold);
+      box-shadow: 0 0 0 1px var(--accent-gold), 0 10px 28px rgba(232, 184, 109, 0.28);
+      transform: scale(0.985);
+    }
+
+    /* 热气飘动动画 */
+    @keyframes steamRise {
+      0% { transform: translateY(3px) scaleX(0.95); opacity: 0; }
+      45% { opacity: 0.45; }
+      100% { transform: translateY(-9px) scaleX(1.08); opacity: 0; }
+    }
+    .steam-1 { animation: steamRise 2.8s ease-in-out infinite; }
+    .steam-2 { animation: steamRise 3.2s ease-in-out 0.9s infinite; }
+    .steam-3 { animation: steamRise 2.6s ease-in-out 1.6s infinite; }
+
+    /* 页面切换淡入 */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-up {
+      animation: fadeUp 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* 中式朱红印章 */
+    .seal-stamp {
+      background: radial-gradient(circle at 35% 30%, #E85D36 0%, #C43A18 75%, #9E2B10 100%);
+      box-shadow: 0 6px 18px rgba(217, 78, 40, 0.38), inset 0 0 0 2px rgba(255, 232, 214, 0.32);
+    }
+
+    /* 允许长按保存生成海报 */
+    .allow-save {
+      user-select: auto;
+      -webkit-user-select: auto;
+      -webkit-touch-callout: default;
+    }
+
+    /* 底部抽屉动画 */
+    .drawer-backdrop {
+      transition: opacity 0.25s ease;
+    }
+    .drawer-panel {
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+  </style>
+</head>
+<body>
+  <div id="app-frame">
+    <!-- ==================== 视图 1：首页 ==================== -->
+    <section id="view-home" class="flex-1 flex flex-col justify-between pb-6 animate-fade-up">
+      <div>
+        <!-- 顶部深夜食堂氛围头图 (纯 SVG 矢量绘制，无外链依赖) -->
+        <div class="relative w-full h-56 overflow-hidden">
+          <svg viewBox="0 0 430 230" class="w-full h-full object-cover" preserveAspectRatio="xMidYMid slice">
+            <defs>
+              <radialGradient id="heroGlow" cx="50%" cy="35%" r="65%">
+                <stop offset="0%" stop-color="#4A2A17" />
+                <stop offset="55%" stop-color="#24160F" />
+                <stop offset="100%" stop-color="#15100D" />
+              </radialGradient>
+              <linearGradient id="heroFade" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#15100D" stop-opacity="0.05" />
+                <stop offset="65%" stop-color="#15100D" stop-opacity="0.45" />
+                <stop offset="100%" stop-color="#15100D" stop-opacity="1" />
+              </linearGradient>
+              <radialGradient id="lanternGlow" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#FF9B54" stop-opacity="0.45" />
+                <stop offset="100%" stop-color="#D94E28" stop-opacity="0" />
+              </radialGradient>
+            </defs>
+            <rect width="430" height="230" fill="url(#heroGlow)" />
+            <!-- 暗木餐桌纹理线 -->
+            <g stroke="#E8B86D" stroke-opacity="0.06" stroke-width="1">
+              <line x1="0" y1="45" x2="430" y2="45" />
+              <line x1="0" y1="95" x2="430" y2="95" />
+              <line x1="0" y1="145" x2="430" y2="145" />
+              <line x1="0" y1="195" x2="430" y2="195" />
+            </g>
+            <!-- 暖色灯笼光晕 -->
+            <circle cx="80" cy="48" r="78" fill="url(#lanternGlow)" />
+            <circle cx="355" cy="58" r="85" fill="url(#lanternGlow)" />
+            <!-- 左侧：九宫格红油火锅 -->
+            <g transform="translate(88, 118)">
+              <circle r="54" fill="#2D1B12" stroke="#E8B86D" stroke-width="2" stroke-opacity="0.55" />
+              <circle r="46" fill="#A62614" />
+              <circle r="41" fill="#C93318" />
+              <g stroke="#E8B86D" stroke-opacity="0.5" stroke-width="1.5">
+                <line x1="-40" y1="-14" x2="40" y2="-14" />
+                <line x1="-40" y1="14" x2="40" y2="14" />
+                <line x1="-14" y1="-40" x2="-14" y2="40" />
+                <line x1="14" y1="-40" x2="14" y2="40" />
+              </g>
+              <circle cx="-24" cy="-24" r="5" fill="#F2C14E" opacity="0.85" />
+              <circle cx="24" cy="24" r="4" fill="#6BBF59" opacity="0.85" />
+              <circle cx="0" cy="0" r="6" fill="#E85D36" />
+              <path d="M-12,-46 Q-8,-62 -14,-74" stroke="#FFF4E6" stroke-width="2" fill="none" stroke-linecap="round" class="steam-1" />
+              <path d="M12,-46 Q18,-62 10,-76" stroke="#FFF4E6" stroke-width="2" fill="none" stroke-linecap="round" class="steam-2" />
+            </g>
+            <!-- 中间：竹编蒸笼小笼包 -->
+            <g transform="translate(215, 92)">
+              <circle r="48" fill="#8C5D32" stroke="#D9A86C" stroke-width="3" />
+              <circle r="41" fill="#3B291C" />
+              <g fill="#F6E7D4" stroke="#D8C2A8" stroke-width="1">
+                <circle cx="-15" cy="-12" r="13" />
+                <circle cx="15" cy="-12" r="13" />
+                <circle cx="-15" cy="14" r="13" />
+                <circle cx="15" cy="14" r="13" />
+              </g>
+              <g fill="#C9A882">
+                <circle cx="-15" cy="-12" r="2.2" />
+                <circle cx="15" cy="-12" r="2.2" />
+                <circle cx="-15" cy="14" r="2.2" />
+                <circle cx="15" cy="14" r="2.2" />
+              </g>
+              <path d="M-8,-44 Q-2,-58 -9,-70" stroke="#FFF4E6" stroke-width="2" fill="none" stroke-linecap="round" class="steam-3" />
+              <path d="M10,-44 Q16,-58 8,-70" stroke="#FFF4E6" stroke-width="2" fill="none" stroke-linecap="round" class="steam-1" />
+            </g>
+            <!-- 右侧：青花汤面碗与筷子 -->
+            <g transform="translate(342, 124)">
+              <circle r="50" fill="#253240" stroke="#E8B86D" stroke-width="1.8" stroke-opacity="0.5" />
+              <circle r="42" fill="#D99B4E" />
+              <path d="M-24,-8 Q-8,-22 10,-8 T28,-4" stroke="#F7E3B5" stroke-width="4" fill="none" stroke-linecap="round" />
+              <path d="M-26,6 Q-6,-8 12,8 T26,10" stroke="#F7E3B5" stroke-width="4" fill="none" stroke-linecap="round" />
+              <ellipse cx="-14" cy="-16" rx="11" ry="7" fill="#FFF7EB" />
+              <circle cx="-14" cy="-16" r="4" fill="#F29F05" />
+              <circle cx="16" cy="-12" r="3" fill="#6BBF59" />
+              <circle cx="8" cy="18" r="3" fill="#6BBF59" />
+              <!-- 筷子 -->
+              <line x1="-18" y1="-55" x2="54" y2="-18" stroke="#C89156" stroke-width="3.5" stroke-linecap="round" />
+              <line x1="-12" y1="-62" x2="56" y2="-28" stroke="#A6723C" stroke-width="3.5" stroke-linecap="round" />
+            </g>
+            <rect width="430" height="230" fill="url(#heroFade)" />
+          </svg>
+
+          <!-- 右上角已解锁进度胶囊 -->
+          <button id="btn-home-atlas" class="absolute top-4 right-4 px-3 py-1.5 rounded-full text-xs flex items-center gap-1.5 border border-[#E8B86D]/30 bg-[#15100D]/75 backdrop-blur-md text-[#E8B86D] active:scale-95 transition">
+            <span>📖</span>
+            <span id="home-unlock-text">图鉴 0/12</span>
+          </button>
+        </div>
+
+        <!-- 好友挑战横幅（通过分享链接进入时自动显示） -->
+        <div id="home-challenge-banner" class="hidden mx-5 -mt-4 mb-4 p-3.5 rounded-2xl bg-gradient-to-r from-[#2D1C14] to-[#241812] border border-[#E8B86D]/40 shadow-lg relative z-10">
+          <div class="flex items-center gap-3">
+            <div id="challenge-seal" class="w-10 h-10 rounded-full seal-stamp flex items-center justify-center text-xs font-serif-cn font-bold text-[#FFF7EE] shrink-0">粤港</div>
+            <div class="min-w-0 flex-1">
+              <div class="text-xs text-[#E8B86D] font-medium">好友向你发起干饭挑战</div>
+              <div id="challenge-desc" class="text-sm text-[#F7EFE6] font-semibold truncate mt-0.5">TA 测出了【粤港胃】，测测你们能不能吃到一起！</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 标题与卖点 -->
+        <div class="px-6 pt-2">
+          <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#2C221B] border border-[#E8B86D]/20 text-[11px] text-[#E8B86D] mb-3">
+            <span class="w-1.5 h-1.5 rounded-full bg-[#D94E28]"></span>
+            <span>8 道日常吃喝场景 · 凭直觉选最馋那口</span>
+          </div>
+          <h1 class="font-serif-cn text-[32px] font-black leading-tight tracking-wide text-[#F7EFE6]">
+            你的胃属于<br /><span class="text-[#E8B86D]">哪片江湖？</span>
+          </h1>
+          <p class="mt-3 text-sm leading-relaxed text-[#A8988A]">
+            不用答题卡，不看菜系标签。在深夜、早八、降温与聚餐的 8 个瞬间里，选出最让你咽口水的那一口，测出你的真实地域胃籍与六维味蕾画像。
+          </p>
+
+          <!-- 4 大核心特性标签 -->
+          <div class="grid grid-cols-2 gap-2.5 mt-5">
+            <div class="p-3 rounded-xl bg-[#221A14] border border-[#E8B86D]/10">
+              <div class="text-xs font-semibold text-[#E8B86D]">12 大菜系细分</div>
+              <div class="text-[11px] text-[#A8988A] mt-0.5">川渝/粤港/闽台/新疆等全覆盖</div>
+            </div>
+            <div class="p-3 rounded-xl bg-[#221A14] border border-[#E8B86D]/10">
+              <div class="text-xs font-semibold text-[#E8B86D]">96 道地道菜池</div>
+              <div class="text-[11px] text-[#A8988A] mt-0.5">每局动态抽题，百玩不腻</div>
+            </div>
+            <div class="p-3 rounded-xl bg-[#221A14] border border-[#E8B86D]/10">
+              <div class="text-xs font-semibold text-[#E8B86D]">四维防撞菜引擎</div>
+              <div class="text-[11px] text-[#A8988A] mt-0.5">不撞地域与形态，支持换一批</div>
+            </div>
+            <div class="p-3 rounded-xl bg-[#221A14] border border-[#E8B86D]/10">
+              <div class="text-xs font-semibold text-[#E8B86D]">好友干饭契合度</div>
+              <div class="text-[11px] text-[#A8988A] mt-0.5">生成 9:16 战绩海报与挑战链</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 底部主按钮 -->
+      <div class="px-6 pt-6">
+        <button id="btn-start-quiz" class="w-full py-4 rounded-2xl bg-gradient-to-r from-[#D94E28] to-[#C23B1A] text-[#FFF8F2] font-bold text-base tracking-wider shadow-[0_10px_28px_rgba(217,78,40,0.4)] active:scale-[0.98] transition flex items-center justify-center gap-2">
+          <span>开筷测胃</span>
+          <span class="text-lg leading-none">→</span>
+        </button>
+        <p class="text-center text-[11px] text-[#7D6E62] mt-3">口味大区仅供娱乐，每一口家乡味都值得认真对待</p>
+      </div>
+    </section>
+
+    <!-- ==================== 视图 2：答题页（单屏紧凑适配） ==================== -->
+    <section id="view-quiz" class="hidden flex-1 flex flex-col justify-between px-4 pt-3 pb-4 min-h-[100dvh]">
+      <!-- 顶部进度与场景 -->
+      <div>
+        <div class="flex items-center justify-between mb-2">
+          <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#221A14] border border-[#E8B86D]/20 text-xs text-[#E8B86D]">
+            <span>✦</span>
+            <span id="quiz-progress-label">第 1/8 题 · 早八续命</span>
+          </div>
+          <div id="quiz-dots" class="flex items-center gap-1"></div>
+        </div>
+        <h2 id="quiz-scene-title" class="font-serif-cn text-[21px] font-bold text-[#F7EFE6] leading-snug mt-1.5">
+          早八人只能选一份早餐，你选哪嘴？
+        </h2>
+        <p id="quiz-scene-sub" class="text-xs text-[#A8988A] mt-0.5">凭第一直觉点选，不看省份只看馋不馋</p>
+      </div>
+
+      <!-- 中部 2x2 菜品网格 -->
+      <div id="quiz-grid" class="grid grid-cols-2 gap-3 my-3 flex-1 content-center">
+        <!-- 由 JS 动态渲染 4 张菜品卡 -->
+      </div>
+
+      <!-- 底部大拇指区操作栏 -->
+      <div class="flex items-center gap-2.5 pt-1">
+        <button id="btn-prev-q" class="px-3.5 py-3 rounded-xl bg-[#221A14] border border-[#E8B86D]/15 text-xs text-[#A8988A] font-medium active:scale-95 transition disabled:opacity-35 disabled:pointer-events-none shrink-0">
+          ← 上一题
+        </button>
+        <button id="btn-refresh-q" class="flex-1 py-3 px-3 rounded-xl bg-[#2C221B] border border-[#E8B86D]/25 text-xs text-[#E8B86D] font-medium active:scale-95 transition disabled:opacity-40 disabled:pointer-events-none flex items-center justify-center gap-1.5">
+          <span>↻</span>
+          <span id="refresh-label">都不想吃 · 换一批 (剩2次)</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== 视图 3：胃籍揭晓过渡卡（弹窗层） ==================== -->
+    <div id="modal-reveal" class="hidden fixed inset-0 z-40 flex items-center justify-center px-5 bg-black/80 backdrop-blur-sm">
+      <div class="w-full max-w-[380px] rounded-3xl bg-[#221A14] border border-[#E8B86D]/35 p-5 shadow-2xl animate-fade-up">
+        <div class="flex items-center justify-between text-xs text-[#E8B86D] mb-4">
+          <span class="flex items-center gap-1.5"><span>✦</span> 胃籍已出 · 8/8</span>
+          <span class="text-[#A8988A]">凭直觉的味蕾真相</span>
+        </div>
+
+        <div class="flex gap-3.5 items-stretch">
+          <!-- 左侧代表菜插画 + 朱红印章 -->
+          <div class="relative w-[132px] h-[154px] rounded-2xl overflow-hidden bg-[#15100D] border border-[#E8B86D]/20 shrink-0 flex flex-col">
+            <div id="reveal-art" class="flex-1 w-full"></div>
+            <div id="reveal-stamp" class="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-[#D94E28] text-[11px] font-serif-cn font-bold text-white shadow">粤港</div>
+          </div>
+
+          <!-- 右侧胃籍信息 -->
+          <div class="flex-1 min-w-0 flex flex-col justify-between py-0.5">
+            <div>
+              <div id="reveal-pct-label" class="text-[11px] text-[#A8988A]">— 你的胃籍是 · 52%</div>
+              <h3 id="reveal-name" class="font-serif-cn text-2xl font-black text-[#F7EFE6] mt-1">粤港胃</h3>
+              <div id="reveal-provinces" class="text-xs text-[#E8B86D] mt-0.5">广东 · 香港</div>
+              <p id="reveal-tagline" class="text-xs text-[#D6C8BC] mt-2 leading-relaxed line-clamp-2">讲究一口鲜的清润胃</p>
+            </div>
+            <div id="reveal-top3" class="text-[11px] text-[#A8988A] flex flex-wrap gap-x-2 gap-y-1 pt-2 border-t border-[#E8B86D]/10">
+              <!-- Top 3 -->
+            </div>
+          </div>
+        </div>
+
+        <button id="btn-open-report" class="w-full mt-5 py-3.5 rounded-xl bg-gradient-to-r from-[#D94E28] to-[#C23B1A] text-white font-bold text-sm tracking-wide shadow-lg active:scale-[0.98] transition">
+          看我的完整胃口报告
+        </button>
+      </div>
+    </div>
+
+    <!-- ==================== 视图 4：完整胃口报告页 ==================== -->
+    <section id="view-report" class="hidden flex-1 pb-28 animate-fade-up">
+      <!-- 顶部导航栏 -->
+      <div class="sticky top-0 z-20 flex items-center justify-between px-4 py-3 bg-[#15100D]/90 backdrop-blur-md border-b border-[#E8B86D]/10">
+        <button id="btn-report-home" class="text-xs text-[#A8988A] active:text-[#F7EFE6]">← 首页</button>
+        <span class="font-serif-cn text-sm font-bold text-[#E8B86D]">我的完整胃口报告</span>
+        <button id="btn-report-retry-top" class="text-xs text-[#E8B86D] active:opacity-70">再测一次</button>
+      </div>
+
+      <div class="px-4 pt-4 space-y-4">
+        <!-- 1. 好友干饭契合度卡片（仅当通过好友分享链接进入时显示） -->
+        <div id="report-compat-card" class="hidden p-4 rounded-2xl bg-gradient-to-br from-[#2E1B14] via-[#241812] to-[#1D1510] border border-[#E8B86D]/35">
+          <div class="flex items-center justify-between">
+            <span class="text-xs text-[#E8B86D] font-medium">🥢 好友干饭契合度</span>
+            <span id="compat-score" class="font-serif-cn text-2xl font-black text-[#E8B86D]">88%</span>
+          </div>
+          <div id="compat-vs" class="text-xs text-[#A8988A] mt-1">你的【川渝胃】 × 好友的【湘赣胃】</div>
+          <p id="compat-comment" class="text-sm text-[#F7EFE6] font-medium mt-2 leading-relaxed">天生饭搭子，点菜根本不用商量，红油锅底直接安排！</p>
+        </div>
+
+        <!-- 2. 顶部胃籍主卡 -->
+        <div class="p-5 rounded-3xl bg-[#221A14] border border-[#E8B86D]/25 relative overflow-hidden">
+          <div class="flex items-center gap-4">
+            <div id="report-seal" class="w-16 h-16 rounded-full seal-stamp flex items-center justify-center font-serif-cn text-xl font-black text-[#FFF7EE] shrink-0">
+              粤港
+            </div>
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="text-xs text-[#A8988A]">你的胃籍是</span>
+                <span id="report-blood-badge" class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-[#E8B86D]/15 text-[#E8B86D] border border-[#E8B86D]/30">纯血原住民</span>
+              </div>
+              <h2 id="report-title" class="font-serif-cn text-2xl font-black text-[#F7EFE6] mt-0.5">粤港胃</h2>
+              <div id="report-provinces" class="text-xs text-[#E8B86D] mt-0.5">广东 · 香港</div>
+            </div>
+          </div>
+
+          <div id="report-hybrid-sub" class="hidden mt-3 px-3 py-1.5 rounded-lg bg-[#2C221B] text-xs text-[#E8B86D] font-medium"></div>
+
+          <h3 id="report-headline" class="font-serif-cn text-base font-bold text-[#F7EFE6] mt-4">讲究一口鲜的清润胃</h3>
+          <p id="report-desc" class="text-xs text-[#C7B8AC] leading-relaxed mt-1.5"></p>
+
+          <!-- 口味成分彩条 -->
+          <div class="mt-4 pt-4 border-t border-[#E8B86D]/15">
+            <div class="flex items-center justify-between text-xs mb-2">
+              <span class="text-[#F7EFE6] font-semibold">口味成分</span>
+              <span class="text-[11px] text-[#A8988A]">按 8 道题主次菜系综合计分</span>
+            </div>
+            <div id="report-ratio-bar" class="w-full h-2.5 rounded-full overflow-hidden flex bg-[#15100D]"></div>
+            <div id="report-ratio-legend" class="flex flex-wrap gap-x-3 gap-y-1.5 mt-2.5 text-[11px] text-[#D6C8BC]"></div>
+          </div>
+        </div>
+
+        <!-- 3. 六维风味雷达图 -->
+        <div class="p-4 rounded-2xl bg-[#221A14] border border-[#E8B86D]/15">
+          <div class="flex items-center justify-between mb-2">
+            <h3 class="font-serif-cn text-base font-bold text-[#F7EFE6]">六维味蕾画像</h3>
+            <span class="text-[11px] text-[#A8988A]">0 - 100 倾向指数</span>
+          </div>
+          <div class="flex justify-center">
+            <svg id="report-radar-svg" viewBox="0 0 280 230" class="w-full max-w-[270px] h-auto"></svg>
+          </div>
+        </div>
+
+        <!-- 4. 你的本命菜单（横向滚动 8 道菜） -->
+        <div>
+          <div class="flex items-center justify-between px-1 mb-2.5">
+            <h3 class="font-serif-cn text-base font-bold text-[#F7EFE6]">你的本命菜单 (8道)</h3>
+            <span class="text-[11px] text-[#A8988A]">左右滑动查看 →</span>
+          </div>
+          <div id="report-menu-list" class="flex gap-2.5 overflow-x-auto no-scrollbar pb-1">
+            <!-- JS 填充 -->
+          </div>
+        </div>
+
+        <!-- 5. 本地人怎么吃 -->
+        <div class="p-4 rounded-2xl bg-[#221A14] border border-[#E8B86D]/15">
+          <div class="flex items-center justify-between mb-2">
+            <h3 class="font-serif-cn text-base font-bold text-[#F7EFE6]">本地人怎么吃</h3>
+            <span class="px-2 py-0.5 rounded bg-[#E8B86D]/15 text-[10px] text-[#E8B86D]">本地人秘籍</span>
+          </div>
+          <div class="p-3 rounded-xl bg-[#2C221B] text-xs text-[#E5D7CB] leading-relaxed" id="report-secret-tip"></div>
+          <div class="grid grid-cols-2 gap-3 mt-3 pt-3 border-t border-[#E8B86D]/10">
+            <div class="flex items-center justify-between text-xs">
+              <span class="text-[#A8988A]">下饭指数</span>
+              <span id="report-rice-stars" class="text-[#E8B86D] tracking-widest"></span>
+            </div>
+            <div class="flex items-center justify-between text-xs">
+              <span class="text-[#A8988A]">碳水执念</span>
+              <span id="report-carb-stars" class="text-[#E8B86D] tracking-widest"></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 6. 十二大口味图鉴（收集解锁系统） -->
+        <div>
+          <div class="flex items-center justify-between px-1 mb-2.5">
+            <h3 class="font-serif-cn text-base font-bold text-[#F7EFE6]">十二大口味图鉴</h3>
+            <span id="report-unlock-badge" class="text-[11px] text-[#E8B86D]">已解锁 1/12 个胃籍</span>
+          </div>
+          <div id="report-atlas-grid" class="grid grid-cols-2 gap-2.5">
+            <!-- JS 填充 12 个地域卡 -->
+          </div>
+        </div>
+      </div>
+
+      <!-- 底部常驻分享操作栏 -->
+      <div class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[430px] z-30 px-4 pt-3 pb-[calc(12px+env(safe-area-inset-bottom))] bg-gradient-to-t from-[#15100D] via-[#15100D]/95 to-transparent">
+        <div class="flex gap-2.5">
+          <button id="btn-gen-poster" class="flex-1 py-3.5 rounded-xl bg-[#2C221B] border border-[#E8B86D]/35 text-[#E8B86D] font-bold text-xs active:scale-95 transition flex items-center justify-center gap-1.5">
+            <span>🖼️</span>
+            <span>生成分享海报</span>
+          </button>
+          <button id="btn-share-friend" class="flex-1 py-3.5 rounded-xl bg-gradient-to-r from-[#D94E28] to-[#C23B1A] text-white font-bold text-xs shadow-lg active:scale-95 transition flex items-center justify-center gap-1.5">
+            <span>🥢</span>
+            <span>分享挑战给好友</span>
+          </button>
+        </div>
+        <button id="btn-retry-bottom" class="w-full mt-2 py-2 text-[11px] text-[#A8988A] active:text-[#F7EFE6]">
+          ↻ 换批新菜再测一次（自动避开本局菜品）
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== 底部抽屉：地域图鉴详情 ==================== -->
+    <div id="drawer-region" class="hidden fixed inset-0 z-50 flex flex-col justify-end">
+      <div id="drawer-backdrop" class="drawer-backdrop absolute inset-0 bg-black/70 backdrop-blur-xs opacity-0"></div>
+      <div id="drawer-panel" class="drawer-panel relative w-full max-w-[430px] mx-auto max-h-[82dvh] bg-[#1E1712] rounded-t-3xl border-t border-[#E8B86D]/30 flex flex-col translate-y-full">
+        <div class="w-10 h-1 rounded-full bg-[#E8B86D]/30 mx-auto mt-3 mb-1"></div>
+        <div class="px-5 py-3 flex items-center justify-between border-b border-[#E8B86D]/10">
+          <div class="flex items-center gap-2.5">
+            <div id="drawer-seal" class="w-9 h-9 rounded-full seal-stamp flex items-center justify-center font-serif-cn text-xs font-bold text-white">川渝</div>
+            <div>
+              <h3 id="drawer-title" class="font-serif-cn text-lg font-bold text-[#F7EFE6]">川渝胃</h3>
+              <div id="drawer-provinces" class="text-[11px] text-[#E8B86D]">四川 · 重庆</div>
+            </div>
+          </div>
+          <button id="btn-close-drawer" class="w-8 h-8 rounded-full bg-[#2C221B] text-[#A8988A] flex items-center justify-center text-sm">✕</button>
+        </div>
+        <div class="p-5 overflow-y-auto space-y-4">
+          <p id="drawer-desc" class="text-xs text-[#D6C8BC] leading-relaxed"></p>
+          <div class="p-3 rounded-xl bg-[#2C221B] border border-[#E8B86D]/15">
+            <div class="text-[11px] text-[#E8B86D] font-semibold mb-1">隐藏吃法</div>
+            <div id="drawer-tip" class="text-xs text-[#E5D7CB] leading-relaxed"></div>
+          </div>
+          <div>
+            <div class="text-xs font-semibold text-[#F7EFE6] mb-2.5">8 道代表菜</div>
+            <div id="drawer-dishes" class="grid grid-cols-2 gap-2.5"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== 弹窗：9:16 高清分享海报 ==================== -->
+    <div id="modal-poster" class="hidden fixed inset-0 z-50 flex items-center justify-center px-4 bg-black/85 backdrop-blur-sm">
+      <div class="w-full max-w-[360px] flex flex-col items-center animate-fade-up">
+        <div class="w-full flex items-center justify-between text-xs text-[#E8B86D] mb-2 px-1">
+          <span>长按下方图片可直接保存 / 转发微信</span>
+          <button id="btn-close-poster" class="px-2.5 py-1 rounded-full bg-[#2C221B] text-[#F7EFE6]">关闭 ✕</button>
+        </div>
+        <div class="w-full rounded-2xl overflow-hidden border border-[#E8B86D]/35 shadow-2xl bg-[#15100D]">
+          <img id="poster-img" alt="我的胃口战绩海报" class="w-full h-auto block allow-save" />
+        </div>
+        <button id="btn-download-poster" class="w-full mt-3 py-3 rounded-xl bg-gradient-to-r from-[#D94E28] to-[#C23B1A] text-white font-bold text-xs shadow-lg active:scale-95 transition">
+          ⬇ 下载高清战绩海报 (PNG)
+        </button>
+      </div>
+    </div>
+
+    <!-- ==================== 全局 Toast 提示 ==================== -->
+    <div id="toast" class="pointer-events-none fixed top-6 left-1/2 -translate-x-1/2 z-[60] px-4 py-2.5 rounded-full bg-[#2C221B]/95 border border-[#E8B86D]/40 text-xs text-[#F7EFE6] shadow-xl opacity-0 transition-opacity duration-200 whitespace-nowrap">
+      已复制分享链接
+    </div>
+  </div>
+
+  <script>
+    /*************************************************************************
+     * 1. 基础数据：12 大地域胃籍元数据
+     *************************************************************************/
+    const REGIONS = {
+      sichuan: {
+        id: 'sichuan', name: '川渝胃', stamp: '川渝', provinces: '四川 · 重庆',
+        color: '#E04F33', headline: '无辣不欢的江湖红油胃',
+        desc: '你的味蕾天生带着江湖气。花椒的酥麻与海椒的焦香一碰头，灵魂就立刻归位；哪怕深夜一点，只要闻到牛油锅底的香气也能瞬间满血复活。',
+        secretTip: '吃火锅油碟必加一整勺蒜泥、一撮香菜和半勺蚝油，再淋一圈香醋解腻；吃红油抄手时把最后两勺红油拌进白米饭，香到拍桌。',
+        riceIdx: 5, carbIdx: 4
+      },
+      xiang: {
+        id: 'xiang', name: '湘赣胃', stamp: '湘赣', provinces: '湖南 · 江西',
+        color: '#D93829', headline: '越辣越上头的猛火干饭胃',
+        desc: '比起麻，你更偏爱直球暴击的鲜辣与锅气。猛火爆炒出的焦香、紫苏与小米辣的碰撞，让你每一顿都能轻松干掉两大碗白米饭。',
+        secretTip: '剁椒鱼头吃完鱼肉千万别收盘，立刻叫一份清水碱面拌进热腾腾的剁椒鱼汤里，那才是整桌菜的终极高潮。',
+        riceIdx: 5, carbIdx: 4
+      },
+      canton: {
+        id: 'canton', name: '粤港胃', stamp: '粤港', provinces: '广东 · 香港',
+        color: '#4DA674', headline: '讲究一口鲜的清润老火胃',
+        desc: '你不迷恋重油重辣，更在意食材本身的鲜甜与火候。粥要绵、汤要清、牛肉要现切、肠粉要爽滑，热气一起，胃就彻底安稳了。',
+        secretTip: '艇仔粥里多加一撮现炸花生米和酥脆油条碎，软糯里带着咔嚓脆；吃潮汕牛肉锅必配沙茶酱加一点点芹菜粒。',
+        riceIdx: 3, carbIdx: 4
+      },
+      mintai: {
+        id: 'mintai', name: '闽台胃', stamp: '闽台', provinces: '福建 · 台湾',
+        color: '#3D9991', headline: '山海鲜甜的温柔古早胃',
+        desc: '你的胃里藏着海风与烟火气。沙茶的醇厚、海蛎的鲜嫩、卤肉的微甜黏唇，不争不抢却极有层次，是越吃越上瘾的温柔治愈系。',
+        secretTip: '沙茶面一定要加豆腐泡和鸭血吸满浓汤，再挤两滴蒜蓉醋；吃卤肉饭时把半熟荷包蛋戳破，蛋液裹着卤汁拌匀绝了。',
+        riceIdx: 4, carbIdx: 4
+      },
+      jiangzhe: {
+        id: 'jiangzhe', name: '江浙胃', stamp: '江浙', provinces: '江苏 · 浙江 · 上海',
+        color: '#D99B4E', headline: '甜咸都得体的细腻江南胃',
+        desc: '你对鲜味有着极高的审美。一勺镇江香醋提鲜、一点冰糖收汁、一只皮薄兜汤的小笼包，讲究不时不食，把精致吃进日常。',
+        secretTip: '吃蟹粉小笼讲究“轻轻提、慢慢移、先开窗、后喝汤”；腌笃鲜的春笋与咸肉汤，泡一碗隔夜米饭都能鲜掉眉毛。',
+        riceIdx: 4, carbIdx: 4
+      },
+      shandong: {
+        id: 'shandong', name: '齐鲁胃', stamp: '齐鲁', provinces: '山东',
+        color: '#C77D3B', headline: '咸鲜葱香的实在大气胃',
+        desc: '你的胃偏爱扎实醇厚的咸鲜本味。大葱爆锅的焦香、浓油赤酱的把子肉、鲜掉牙的海鲜水饺，分量实在、礼数周全，吃得踏实舒坦。',
+        secretTip: '吃把子肉一定要配一块吸满肉汁的油豆腐和半个虎皮鸡蛋，再浇两大勺肉汤盖在米饭上，配瓣生蒜解腻更过瘾。',
+        riceIdx: 5, carbIdx: 5
+      },
+      jingjinji: {
+        id: 'jingjinji', name: '京津冀胃', stamp: '京津', provinces: '北京 · 天津 · 河北',
+        color: '#B86B43', headline: '酱香麻酱热乎的踏实胃',
+        desc: '只要有二八麻酱、韭菜花和糖蒜坐镇，你的胃就有了归属感。无论是炭火铜锅还是早点摊的煎饼果子，热乎、扎实、够味就是王道。',
+        secretTip: '铜锅涮肉麻酱碗里加半勺腐乳汁、一勺韭菜花、一点现炸辣椒油，吃完羊肉再下把大白菜和粉丝，最后来两瓣糖蒜收尾。',
+        riceIdx: 4, carbIdx: 5
+      },
+      dongbei: {
+        id: 'dongbei', name: '东北胃', stamp: '东北', provinces: '辽宁 · 吉林 · 黑龙江',
+        color: '#D97236', headline: '量大管饱的豪爽炖烤胃',
+        desc: '你的胃最懂什么是热气腾腾的幸福感。铁锅边贴满金黄玉米饼、锅包肉外酥里嫩酸甜咔嚓响，天再冷，一顿炖菜加烧烤就能瞬间回血。',
+        secretTip: '铁锅炖大鹅一定要等粉条吸饱浓汤、玉米饼底烤出焦脆锅巴再开动；吃酸菜白肉锅蘸蒜泥酱油，越炖越香。',
+        riceIdx: 5, carbIdx: 4
+      },
+      xibei: {
+        id: 'xibei', name: '西北胃', stamp: '西北', provinces: '陕西 · 甘肃 · 宁夏',
+        color: '#C95B2B', headline: '碳水封神的豪迈油泼胃',
+        desc: '一勺滚油“滋啦”泼在秦椒和蒜末上，就是你心目中最动听的BGM。面条要筋道、馍要酥脆、羊肉要鲜嫩无膻，碳水与肉香缺一不可。',
+        secretTip: '吃油泼面必配两瓣紫皮生蒜和一瓶冰峰；羊肉泡馍一定要自己亲手掰成黄豆粒大小，煮出来才最入味筋道。',
+        riceIdx: 3, carbIdx: 5
+      },
+      yungui: {
+        id: 'yungui', name: '云贵胃', stamp: '云贵', provinces: '云南 · 贵州',
+        color: '#73A649', headline: '酸辣有层次的山野灵气胃',
+        desc: '你的味蕾自带山野灵气。木姜子、折耳根、野生菌与红酸汤，别人觉得奇特的风味在你嘴里却是绝妙交响，一口酸爽直接唤醒食欲。',
+        secretTip: '吃酸汤鱼必配糊辣椒蘸水，舀一勺滚烫红酸汤浇进去激出香气；云南野生菌火锅开锅前一定要忍住，听计时器响再动筷！',
+        riceIdx: 4, carbIdx: 4
+      },
+      zhongyuan: {
+        id: 'zhongyuan', name: '中原胃', stamp: '中原', provinces: '河南 · 安徽 · 湖北',
+        color: '#B5894C', headline: '汤鲜面厚的中原烟火胃',
+        desc: '你的胃深谙“一碗热汤面慰藉凡人心”的真谛。芝麻酱的浓香、胡椒汤的辛暖、骨汤烩面的厚实，早上过早晚上喝汤，踏实又熨帖。',
+        secretTip: '热干面拌匀前先加两勺萝卜丁和一点点米醋解干，配一碗滚烫蛋酒；胡辣汤一定要和油馍头或水煎包“两掺”着吃。',
+        riceIdx: 4, carbIdx: 5
+      },
+      xinjiang: {
+        id: 'xinjiang', name: '新疆胃', stamp: '新疆', provinces: '新疆',
+        color: '#C4632D', headline: '大口吃肉的炭火西域胃',
+        desc: '孜然、洋葱与炭火烤羊肉的焦香，是刻在你DNA里的快乐密码。大盘鸡里的皮带面、油润喷香的手抓饭，豪放热烈，每一口都极其满足。',
+        secretTip: '吃新疆大盘鸡的灵魂其实是最后倒进汤汁里的宽皮带面；吃手抓饭时配上一小碟爽口皮辣红（洋葱番茄青椒丝），瞬间解腻。',
+        riceIdx: 4, carbIdx: 5
+      }
+    };
+
+    const REGION_IDS = Object.keys(REGIONS);
+
+    /*************************************************************************
+     * 2. 10 大吃喝场景配置（按日常时间轴编排，每局抽 8 个）
+     *************************************************************************/
+    const SCENES = [
+      { id: 'breakfast',   label: '早八续命',   title: '早八人只能选一份早餐，你选哪嘴？', sub: '刚睡醒的第一口，决定今天的心情', order: 1 },
+      { id: 'solo_meal',   label: '一人食',     title: '工作日中午一个人吃饭，最想点哪个？', sub: '不用迁就别人，只管取悦自己', order: 2 },
+      { id: 'rice_killer', label: '下饭硬菜',   title: '面前摆着一大碗热米饭，最想配哪道？', sub: '能让你不知不觉炫两碗的终极杀手', order: 3 },
+      { id: 'street',      label: '街边解馋',   title: '下午四点路过烟火小巷，哪家让你停步？', sub: '碳水与香气交织的街头诱惑', order: 4 },
+      { id: 'soup',        label: '汤水润喉',   title: '累了一天想喝口热汤，哪碗最能熨帖你？', sub: '热乎乎下肚，瞬间卸下疲惫', order: 5 },
+      { id: 'hotpot',      label: '降温锅物',   title: '天一冷朋友约锅子，锅底由你拍板！', sub: '咕嘟咕嘟冒热气的围炉快乐', order: 6, isSpecialty: true },
+      { id: 'carb_party',  label: '碳水狂欢',   title: '周末放纵日，哪份主食能让你彻底满足？', sub: '管它热量，先香迷糊了再说', order: 7 },
+      { id: 'gathering',   label: '聚餐压轴',   title: '好友聚餐点硬菜，哪道端上来你先动筷？', sub: '整桌的 C 位担当，气场拉满', order: 8 },
+      { id: 'bbq_night',   label: '炭火宵夜',   title: '晚风微凉的炭火夜宵局，必点哪一份？', sub: '焦香四溢，配冰饮简直绝杀', order: 9 },
+      { id: 'late_night',  label: '深夜破防',   title: '凌晨刷到美食视频，哪口让你立刻破防？', sub: '深夜饿到不行，此刻最想吃进嘴里的', order: 10 }
+    ];
+
+    /*************************************************************************
+     * 3. 完整 96 道菜品池（12 地域 × 8 道，无任何省略）
+     * Helper: d(id, name, regionId, secondaryRegionIds, sceneTags, category, flavor, ingredient, tagline, visual)
+     * visual: [bgTint, brothOrSauce, mainColor, accentColor, garnishColor]
+     *************************************************************************/
+    const d = (id, name, regionId, secondaryRegionIds, sceneTags, category, flavor, ingredient, tagline, visual) => ({
+      id, name, regionId, secondaryRegionIds, sceneTags, category, flavor, ingredient, tagline, visual
+    });
+
+    const FLAVOR_LABELS = {
+      numbing: '麻辣', chili: '香辣', sour: '酸辣', light: '清鲜', sweet: '甜鲜', sauce: '酱香', smoky: '炭烤'
+    };
+
+    const DISHES = [
+      // ==================== 1. 川渝胃 (8) ====================
+      d('sc_chaoshou', '红油抄手', 'sichuan', ['zhongyuan'], ['breakfast', 'solo_meal', 'late_night', 'street'], 'porridge', 'numbing', 'pork', '皮薄馅嫩，红油蒜香一秒上头', ['#3B1810', '#B82914', '#F6E6D0', '#D9431E', '#62B356']),
+      d('sc_xiaomian', '重庆小面', 'sichuan', ['yungui'], ['breakfast', 'solo_meal', 'carb_party', 'late_night'], 'noodle', 'numbing', 'carb_veg', '麻辣鲜香，碱面劲道挂满红油', ['#381910', '#A82814', '#F2D08A', '#D94E28', '#68B85C']),
+      d('sc_maoxuewang', '毛血旺', 'sichuan', ['xiang'], ['rice_killer', 'gathering'], 'soup', 'numbing', 'pork', '麻辣滚烫，鸭血毛肚鲜脆过瘾', ['#3D1510', '#9E1F14', '#6E1D1B', '#E85D36', '#72C25E']),
+      d('sc_huiguorou', '回锅肉', 'sichuan', ['xiang'], ['rice_killer', 'solo_meal', 'gathering'], 'stirfry', 'chili', 'pork', '灯盏窝肥而不腻，蒜苗豆瓣浓香', ['#331B12', '#9C3418', '#C95A2B', '#E88A3E', '#59A84C']),
+      d('sc_laziji', '辣子鸡', 'sichuan', ['yungui'], ['bbq_night', 'gathering', 'late_night'], 'bbq', 'numbing', 'poultry', '干辣椒里寻宝，外酥里嫩越嚼越香', ['#3B1810', '#8A1F12', '#C95E26', '#E03B24', '#F2D08A']),
+      d('sc_huoguo', '九宫格牛油老火锅', 'sichuan', ['yungui'], ['hotpot', 'gathering', 'late_night'], 'hotpot', 'numbing', 'beef', '厚重牛油滚沸，毛肚鹅肠七上八下', ['#3D140E', '#A81E12', '#D93B1E', '#F2C14E', '#62B356']),
+      d('sc_boboji', '钵钵鸡', 'sichuan', [], ['street', 'late_night', 'bbq_night'], 'snack', 'numbing', 'poultry', '藤椒红油双拼，冰爽入味一串接一串', ['#361B12', '#B5381A', '#E8B86D', '#D94E28', '#F5E5C0']),
+      d('sc_tianpiya', '乐山甜皮鸭', 'sichuan', ['jiangzhe'], ['street', 'gathering', 'rice_killer'], 'bbq', 'sweet', 'poultry', '卤香挂满琥珀糖衣，酥甜不腻', ['#331E12', '#8C3E16', '#B85A24', '#E8A85A', '#F5E0B5']),
+
+      // ==================== 2. 湘赣胃 (8) ====================
+      d('xg_duojiaoyutou', '剁椒鱼头', 'xiang', ['sichuan'], ['gathering', 'rice_killer'], 'stirfry', 'chili', 'seafood', '红彤彤坛子剁椒，鲜辣渗进嫩鱼肉', ['#3B1610', '#B82618', '#F2D7BD', '#E03824', '#65B856']),
+      d('xg_lajiaochaorou', '辣椒炒肉', 'xiang', ['sichuan'], ['rice_killer', 'solo_meal'], 'stirfry', 'chili', 'pork', '猛火现炒锅气足，螺丝椒配土猪肉', ['#292414', '#6E4A1E', '#B86234', '#4F9E3F', '#D94E28']),
+      d('xg_choudufu', '长沙臭豆腐', 'xiang', ['zhongyuan'], ['street', 'late_night', 'bbq_night'], 'snack', 'chili', 'carb_veg', '外焦黑内嫩白，灌满蒜蓉辣汤爆汁', ['#261D18', '#3D2B24', '#4A3830', '#D93B1E', '#62B356']),
+      d('xg_nanchangbanfen', '南昌拌粉', 'xiang', ['yungui'], ['breakfast', 'solo_meal', 'carb_party', 'street'], 'porridge', 'chili', 'carb_veg', '爽滑米粉裹满辣油萝卜丁与花生', ['#331D14', '#9E3818', '#F7EFE6', '#D94E28', '#68B85C']),
+      d('xg_waguantang', '瓦罐汤', 'xiang', ['canton'], ['breakfast', 'soup', 'solo_meal'], 'soup', 'light', 'pork', '木炭慢煨一夜，清润鲜甜暖到心窝', ['#2B2118', '#C99A5B', '#8C4D2B', '#E8C589', '#72C25E']),
+      d('xg_huangniurou', '小炒黄牛肉', 'xiang', ['sichuan'], ['rice_killer', 'gathering'], 'stirfry', 'chili', 'beef', '嫩滑牛肉配小米辣香菜，干饭神器', ['#361B12', '#8C2D18', '#A64628', '#D93B1E', '#59A84C']),
+      d('xg_pingxiangrou', '萍乡小炒肉', 'xiang', [], ['rice_killer', 'solo_meal'], 'stirfry', 'chili', 'pork', '干辣焦香带烟火气，越吃越带劲', ['#381A10', '#962E14', '#BF5228', '#E03824', '#65B856']),
+      d('xg_kouweixia', '口味虾', 'xiang', ['zhongyuan'], ['bbq_night', 'late_night', 'gathering'], 'hotpot', 'chili', 'seafood', '紫苏桂皮红油焖煮，嗦壳都香迷糊', ['#3D1710', '#B32B14', '#E04B26', '#F29F3D', '#529E48']),
+
+      // ==================== 3. 粤港胃 (8) ====================
+      d('gd_changfen', '广式布拉肠粉', 'canton', ['mintai'], ['breakfast', 'solo_meal', 'late_night'], 'porridge', 'light', 'seafood', '米浆薄透爽滑，淋上鲜甜豉油绝配', ['#26211B', '#7A4E28', '#F7F0E6', '#E89B72', '#68B85C']),
+      d('gd_tingzaizhou', '艇仔粥', 'canton', ['mintai'], ['breakfast', 'soup', 'late_night'], 'porridge', 'light', 'seafood', '绵滑滚烫，鱼片花生油条层层鲜香', ['#29231C', '#E8D9C0', '#F5ECDC', '#C98A4B', '#68B85C']),
+      d('gd_niunanbao', '清汤牛腩煲', 'canton', [], ['soup', 'hotpot', 'rice_killer'], 'soup', 'light', 'beef', '白萝卜吸满牛骨清汤，牛腩软烂弹牙', ['#26221B', '#D4B07A', '#8C4E2E', '#F2E4CE', '#62B356']),
+      d('gd_chaoshan', '潮汕牛肉火锅', 'canton', ['mintai'], ['hotpot', 'gathering'], 'hotpot', 'light', 'beef', '手打牛丸配现切吊龙，清汤涮出本味', ['#24211A', '#DEC392', '#C94B38', '#E8B86D', '#68B85C']),
+      d('gd_shaoe', '脆皮烧鹅', 'canton', [], ['gathering', 'rice_killer', 'bbq_night'], 'bbq', 'sweet', 'poultry', '枣红玻璃脆皮，蘸酸梅酱油香四溢', ['#331C12', '#8C3416', '#B3481E', '#E8A85A', '#72C25E']),
+      d('gd_niuhe', '干炒牛河', 'canton', [], ['solo_meal', 'carb_party', 'late_night'], 'noodle', 'sauce', 'beef', '猛火镬气十足，河粉干爽嫩牛不油腻', ['#2B1E14', '#7A421E', '#C98C52', '#8C4326', '#65B856']),
+      d('gd_xiajiao', '虾饺皇', 'canton', ['jiangzhe'], ['breakfast', 'street', 'solo_meal'], 'snack', 'light', 'seafood', '晶莹澄面十三褶，咬开整颗弹牙鲜虾', ['#29221A', '#8C6238', '#F7F2EB', '#E88B6B', '#D9A86C']),
+      d('gd_laohuotang', '老火例汤', 'canton', ['xiang'], ['soup', 'gathering'], 'soup', 'light', 'pork', '慢煲三小时，一口清润鲜甜直抵心肺', ['#262018', '#C79B5A', '#E8D0A7', '#B35D38', '#68B85C']),
+
+      // ==================== 4. 闽台胃 (8) ====================
+      d('mt_shacha', '厦门沙茶面', 'mintai', ['canton'], ['breakfast', 'solo_meal', 'carb_party', 'late_night'], 'noodle', 'sauce', 'seafood', '花生沙茶浓汤醇厚，加满海鲜与豆泡', ['#362014', '#C46828', '#F2D28B', '#D94E28', '#62B356']),
+      d('mt_fotiaoqiang', '佛跳墙', 'mintai', ['canton'], ['soup', 'gathering'], 'soup', 'light', 'seafood', '山珍海味一坛焖，金汤醇厚鲜掉眉毛', ['#302112', '#C98A2E', '#8C4F24', '#F2C14E', '#E8D5B5']),
+      d('mt_ezaijian', '蚵仔煎', 'mintai', ['canton'], ['street', 'late_night', 'bbq_night'], 'snack', 'sweet', 'seafood', '肥美海蛎煎出焦边，淋甜辣酱糯韧鲜香', ['#332014', '#C95A2E', '#F2C65E', '#D94E28', '#59A84C']),
+      d('mt_yuwan', '福州鱼丸汤', 'mintai', ['jiangzhe'], ['breakfast', 'soup', 'street'], 'soup', 'light', 'seafood', '雪白Q弹鱼丸咬开爆肉汁，清汤撒葱花', ['#222526', '#C9D6D4', '#F7F4EE', '#D9A86C', '#68B85C']),
+      d('mt_luroufan', '卤肉饭', 'mintai', ['jiangzhe'], ['solo_meal', 'rice_killer', 'carb_party'], 'rice', 'sweet', 'pork', '手切五花慢卤焦香，黏唇卤汁拌满米饭', ['#2E1E14', '#7A3B18', '#F7F2EB', '#B35624', '#59A84C']),
+      d('mt_jiangmuya', '姜母鸭', 'mintai', ['canton'], ['hotpot', 'gathering', 'rice_killer'], 'hotpot', 'sauce', 'poultry', '老姜黑麻油砂锅焖，鸭肉酥烂暖身飘香', ['#301D12', '#7A3E18', '#9E5424', '#E8B86D', '#65B856']),
+      d('mt_tushundong', '土笋冻', 'mintai', [], ['street', 'late_night'], 'snack', 'sour', 'seafood', '晶莹冰凉Q弹，配蒜蓉甜辣酱与酸萝卜', ['#24221E', '#C9B89E', '#E6DCC8', '#D94E28', '#62B356']),
+      d('mt_mianxianhu', '泉州面线糊', 'mintai', ['canton'], ['breakfast', 'soup', 'late_night'], 'porridge', 'light', 'seafood', '细滑如丝鲜汤糊，配根酥脆油条绝配', ['#2B2218', '#D9B882', '#F5E6CC', '#C97B38', '#68B85C']),
+
+      // ==================== 5. 江浙胃 (8) ====================
+      d('jz_xiaolongbao', '蟹粉小笼包', 'jiangzhe', ['canton'], ['breakfast', 'solo_meal', 'late_night'], 'snack', 'sweet', 'seafood', '皮薄兜满金黄蟹油汤，蘸姜丝米醋绝了', ['#2B2118', '#8C6238', '#F7EBDA', '#E89B35', '#D9A86C']),
+      d('jz_yanduxian', '腌笃鲜', 'jiangzhe', [], ['soup', 'gathering'], 'soup', 'light', 'pork', '咸肉鲜肉与春笋慢炖，奶白汤头鲜掉眉', ['#29241E', '#E8DCC6', '#C97A5C', '#E8C589', '#65B856']),
+      d('jz_dongporou', '东坡肉', 'jiangzhe', ['shandong'], ['rice_killer', 'gathering'], 'stirfry', 'sweet', 'pork', '红亮如玛瑙，入口即化肥而不腻配米饭', ['#331A12', '#8C2E14', '#A83B1A', '#E8A85A', '#59A84C']),
+      d('jz_menroumian', '苏式焖肉面', 'jiangzhe', [], ['breakfast', 'solo_meal', 'carb_party'], 'noodle', 'sweet', 'pork', '红汤细面卧块入口即化焖肉，温润鲜甜', ['#2E1F14', '#9E5A28', '#F5E2B8', '#A84824', '#65B856']),
+      d('jz_songshuguiyu', '松鼠鳜鱼', 'jiangzhe', [], ['gathering', 'rice_killer'], 'bbq', 'sweet', 'seafood', '外酥里嫩开花定型，酸甜茄汁淋满热脆', ['#381C12', '#C93B1A', '#E88A38', '#F2C14E', '#62B356']),
+      d('jz_shengjian', '生煎包', 'jiangzhe', ['zhongyuan'], ['breakfast', 'street', 'late_night'], 'snack', 'sweet', 'pork', '底部金黄酥脆，白芝麻葱花配鲜甜爆汁', ['#2E2116', '#9C6228', '#F7ECDA', '#D99B4E', '#59A84C']),
+      d('jz_xihucuyu', '西湖醋鱼', 'jiangzhe', [], ['gathering', 'rice_killer'], 'stirfry', 'sour', 'seafood', '鱼肉滑嫩如蟹肉，酸甜亮芡清雅解腻', ['#302014', '#A84E1E', '#F0D5B8', '#D97236', '#68B85C']),
+      d('jz_shanhu', '响油鳝糊', 'jiangzhe', [], ['rice_killer', 'gathering'], 'stirfry', 'sweet', 'seafood', '滚油滋啦泼蒜末白胡椒，浓油赤酱滑嫩', ['#2B1B12', '#6E3214', '#8C4824', '#F2D08A', '#62B356']),
+
+      // ==================== 6. 齐鲁胃 (8) ====================
+      d('sd_jiuzhuan', '九转大肠', 'shandong', ['jingjinji'], ['gathering', 'rice_killer'], 'stirfry', 'sauce', 'pork', '红润透亮，酸甜苦辣咸五味调和越嚼越香', ['#331B12', '#9C3818', '#B85224', '#E8A85A', '#65B856']),
+      d('sd_haishen', '葱烧海参', 'shandong', [], ['gathering', 'rice_killer'], 'stirfry', 'sauce', 'seafood', '大葱焦香融进浓汁，海参软糯弹滑高级感', ['#261C14', '#6E3B18', '#382B24', '#D99B4E', '#65B856']),
+      d('sd_bazirou', '把子肉', 'shandong', ['zhongyuan'], ['solo_meal', 'rice_killer', 'carb_party'], 'rice', 'sauce', 'pork', '蒲草捆扎大块厚切，酱香软烂配米饭封神', ['#2E1C12', '#7A3516', '#F7F2EB', '#9E4620', '#62B356']),
+      d('sd_tianmo', '济南甜沫', 'shandong', ['zhongyuan'], ['breakfast', 'soup'], 'porridge', 'sauce', 'carb_veg', '其实咸香暖胃！小米面糊配花生豆皮粉丝', ['#2B2216', '#C9A25B', '#DEC282', '#9E6228', '#68B85C']),
+      d('sd_gedatang', '青岛海鲜疙瘩汤', 'shandong', [], ['soup', 'solo_meal', 'late_night'], 'soup', 'light', 'seafood', '蛤蜊虾仁番茄滚沸，面疙瘩爽滑鲜掉眉', ['#331D14', '#C95428', '#F2D5B8', '#E88A38', '#62B356']),
+      d('sd_paji', '德州扒鸡', 'shandong', ['zhongyuan'], ['gathering', 'bbq_night', 'street'], 'bbq', 'sauce', 'poultry', '五香脱骨油亮金黄，一抖肉离骨香透', ['#332012', '#9C541E', '#C97B32', '#E8B86D', '#68B85C']),
+      d('sd_shuangcui', '油爆双脆', 'shandong', [], ['gathering', 'rice_killer'], 'stirfry', 'light', 'pork', '火候极致脆嫩弹牙，清鲜蒜香不腻口', ['#2B221A', '#D9B882', '#F2DEC2', '#C98A4B', '#62B356']),
+      d('sd_bayujiaozi', '鲅鱼水饺', 'shandong', ['dongbei'], ['carb_party', 'solo_meal', 'late_night'], 'snack', 'light', 'seafood', '大个白胖皮薄，鲜嫩鲅鱼配韭菜一口爆汁', ['#26231D', '#B89B72', '#F7F2EA', '#E8C589', '#59A84C']),
+
+      // ==================== 7. 京津冀胃 (8) ====================
+      d('jj_tongguo', '老北京铜锅涮肉', 'jingjinji', ['xibei'], ['hotpot', 'gathering'], 'hotpot', 'sauce', 'lamb', '清水炭火涮鲜切手切羊，裹满二八麻酱', ['#2E1E14', '#C98E4B', '#C94B38', '#E8B86D', '#62B356']),
+      d('jj_zhajiangmian', '老北京炸酱面', 'jingjinji', ['shandong'], ['solo_meal', 'carb_party'], 'noodle', 'sauce', 'pork', '小碗干炸五花肉酱，配七彩菜码拌匀太香', ['#2B1E14', '#6E3518', '#F5E6C8', '#8C4320', '#59A84C']),
+      d('jj_jianbing', '天津煎饼果子', 'jingjinji', ['shandong'], ['breakfast', 'street', 'carb_party'], 'snack', 'sauce', 'carb_veg', '绿豆面摊蛋卷酥脆馃篦儿，刷甜面酱腐乳', ['#302214', '#A66228', '#E8C272', '#8C3E18', '#59A84C']),
+      d('jj_kaoya', '北京烤鸭', 'jingjinji', [], ['gathering', 'bbq_night'], 'bbq', 'sauce', 'poultry', '枣红酥皮蘸白糖，荷叶饼卷甜面酱葱丝', ['#361B12', '#8C3214', '#B84B1E', '#F2DEC2', '#59A84C']),
+      d('jj_lvrou', '保定驴肉火烧', 'jingjinji', ['xibei'], ['breakfast', 'street', 'solo_meal'], 'snack', 'sauce', 'beef', '现烤千层酥脆长火烧，夹满热卤焖子驴肉', ['#302014', '#9C5A24', '#E0B26B', '#7A3E20', '#59A84C']),
+      d('jj_baodu', '爆肚', 'jingjinji', [], ['bbq_night', 'late_night', 'street'], 'snack', 'sauce', 'lamb', '滚水几秒脆嫩弹牙，蘸满麻酱辣椒油香菜', ['#291E16', '#B37B42', '#D9C2A3', '#D94E28', '#59A84C']),
+      d('jj_luzhu', '卤煮火烧', 'jingjinji', [], ['late_night', 'soup', 'solo_meal'], 'soup', 'sauce', 'pork', '老汤炖肺头大肠与死面火烧，淋蒜汁超解馋', ['#2B1D14', '#8C5428', '#C99862', '#7A3B18', '#62B356']),
+      d('jj_yangxiezi', '羊蝎子火锅', 'jingjinji', ['xibei'], ['hotpot', 'gathering', 'late_night'], 'hotpot', 'sauce', 'lamb', '浓香老汤慢炖羊脊骨，戴手套啃骨吸髓过瘾', ['#331C12', '#8C3E1A', '#A8562E', '#E8B86D', '#62B356']),
+
+      // ==================== 8. 东北胃 (8) ====================
+      d('db_guobaorou', '锅包肉', 'dongbei', [], ['gathering', 'rice_killer', 'late_night'], 'bbq', 'sweet', 'pork', '金黄酥壳酸甜挂汁，咬下去咔嚓脆响', ['#362012', '#C96824', '#E8A23E', '#F2D08A', '#62B356']),
+      d('db_tiedun', '铁锅炖大鹅', 'dongbei', [], ['hotpot', 'gathering'], 'hotpot', 'sauce', 'poultry', '柴火大铁锅浓汤焖鹅，锅边贴满玉米饼子', ['#2E1C12', '#7A3E1A', '#A65628', '#F2C14E', '#62B356']),
+      d('db_disanxian', '地三鲜', 'dongbei', ['shandong'], ['rice_killer', 'solo_meal'], 'stirfry', 'sauce', 'carb_veg', '茄子土豆青椒过油爆炒，蒜香浓汁拌饭绝', ['#2B2114', '#8C5420', '#6E3B6E', '#E8B85A', '#4F9E3F']),
+      d('db_shaokao', '锦州小烧烤', 'dongbei', ['xinjiang'], ['bbq_night', 'late_night', 'gathering'], 'bbq', 'smoky', 'lamb', '小串炭火现烤，干料孜然焦香万物皆可烤', ['#361A10', '#8C2E14', '#B85224', '#E88A38', '#F2D08A']),
+      d('db_suancaiguo', '酸菜白肉血肠锅', 'dongbei', [], ['hotpot', 'soup', 'gathering'], 'hotpot', 'sour', 'pork', '爽脆东北酸菜解腻提鲜，热气腾腾越炖越香', ['#2B2418', '#D9C28E', '#E8D5A7', '#7A3224', '#65B856']),
+      d('db_kaolengmian', '哈尔滨烤冷面', 'dongbei', [], ['street', 'late_night', 'breakfast'], 'snack', 'sweet', 'carb_veg', '铁板加蛋火腿洋葱，酸甜辣酱刷满软韧香', ['#361E12', '#C94E24', '#F2C65E', '#D93B1E', '#62B356']),
+      d('db_xiaoji', '小鸡炖蘑菇', 'dongbei', [], ['soup', 'rice_killer', 'gathering'], 'soup', 'sauce', 'poultry', '野生榛蘑香气霸道，粉条滑溜鸡肉鲜嫩', ['#2B1E14', '#8C5424', '#A66232', '#6E4224', '#65B856']),
+      d('db_dalapi', '东北大拉皮', 'dongbei', ['jingjinji'], ['street', 'solo_meal', 'gathering'], 'porridge', 'sour', 'carb_veg', '晶莹宽拉皮浇满麻酱蒜醋，清爽酸甜开胃', ['#262218', '#B88248', '#E8E2D5', '#4F9E3F', '#D94E28']),
+
+      // ==================== 9. 西北胃 (8) ====================
+      d('xb_youpomian', '油泼扯面', 'xibei', ['zhongyuan'], ['solo_meal', 'carb_party', 'late_night'], 'noodle', 'chili', 'carb_veg', '宽厚裤带面泼滚油秦椒，滋啦一声香破防', ['#381A10', '#C43214', '#F7EBDA', '#E0431E', '#59A84C']),
+      d('xb_roujiamo', '腊汁肉夹馍', 'xibei', ['jingjinji'], ['breakfast', 'street', 'solo_meal', 'late_night'], 'snack', 'sauce', 'pork', '白吉馍酥脆掉渣，肥瘦相间腊汁肉塞到满', ['#302014', '#8C4E24', '#E8C27E', '#9E4620', '#62B356']),
+      d('xb_lanzhou', '兰州牛肉面', 'xibei', ['xinjiang'], ['breakfast', 'solo_meal', 'carb_party'], 'noodle', 'chili', 'beef', '一清二白三红四绿，现拉面条配油泼辣子', ['#2E1D14', '#C4481E', '#F7EAD2', '#D93B1E', '#59A84C']),
+      d('xb_paomo', '羊肉泡馍', 'xibei', [], ['soup', 'carb_party', 'solo_meal'], 'soup', 'sauce', 'lamb', '手掰馍粒吸饱奶白羊汤，配糖蒜辣酱暖透', ['#2B2218', '#DEC8A4', '#F5E6CC', '#8C4E2E', '#62B356']),
+      d('xb_shouzhuayang', '手抓羊肉', 'xibei', ['xinjiang'], ['gathering', 'bbq_night', 'rice_killer'], 'bbq', 'light', 'lamb', '清水慢煮鲜嫩无膻，蘸椒盐大口吃肉太爽', ['#2B2118', '#A67B52', '#C98C62', '#E8C589', '#62B356']),
+      d('xb_liangpi', '陕西凉皮', 'xibei', ['zhongyuan'], ['street', 'solo_meal', 'carb_party'], 'porridge', 'sour', 'carb_veg', '筋道爽滑配吸汁面筋，红油米醋酸辣开胃', ['#361C12', '#C43B18', '#F7EFE6', '#D94E28', '#59A84C']),
+      d('xb_kaoyangpai', '烤羊排', 'xibei', ['xinjiang'], ['bbq_night', 'gathering', 'late_night'], 'bbq', 'smoky', 'lamb', '外皮烤得滋滋焦脆，内里多汁撒满孜然辣椒', ['#361A10', '#8C3514', '#B34E22', '#E8A85A', '#F2D08A']),
+      d('xb_yangti', '胡辣羊蹄', 'xibei', [], ['bbq_night', 'late_night', 'street'], 'snack', 'chili', 'lamb', '软糯脱骨满口胶原，红油椒麻越啃越上瘾', ['#381910', '#A82E14', '#C95E32', '#E03B24', '#F2D08A']),
+
+      // ==================== 10. 云贵胃 (8) ====================
+      d('yg_suantangyu', '酸汤鱼火锅', 'yungui', ['xiang'], ['hotpot', 'gathering'], 'hotpot', 'sour', 'seafood', '红番茄自然发酵酸汤，鲜鱼嫩滑酸辣开胃', ['#3B1810', '#C9381A', '#F2DEC2', '#E85D36', '#62B356']),
+      d('yg_guoqiao', '过桥米线', 'yungui', [], ['breakfast', 'solo_meal', 'soup'], 'porridge', 'light', 'poultry', '滚烫鸡油金汤烫熟肉片米线，鲜美暖胃', ['#2E2316', '#DEC07A', '#F7F2EB', '#E88A5A', '#62B356']),
+      d('yg_junzi', '云南野生菌土鸡锅', 'yungui', [], ['hotpot', 'soup', 'gathering'], 'hotpot', 'light', 'poultry', '牛肝菌鸡枞慢熬金汤，一口鲜到灵魂出窍', ['#2B2214', '#C99B3E', '#8C6232', '#F2D08A', '#65B856']),
+      d('yg_siwawa', '贵阳丝娃娃', 'yungui', [], ['street', 'solo_meal'], 'snack', 'sour', 'carb_veg', '薄米皮卷满十几种爽脆素菜，灌入酸汤绝妙', ['#24261A', '#B8421E', '#F7F2EA', '#59A84C', '#E88A38']),
+      d('yg_kaorushan', '烤乳扇', 'yungui', [], ['street', 'late_night'], 'snack', 'sweet', 'carb_veg', '炭火烤到鼓泡酥脆，抹上云南玫瑰糖奶香爆棚', ['#332218', '#C98A4B', '#F5E4C8', '#D94E6A', '#E8B86D']),
+      d('yg_chongjijiao', '傣味柠檬舂鸡脚', 'yungui', [], ['street', 'bbq_night', 'late_night'], 'snack', 'sour', 'poultry', '小米辣百香果青柠捣碎，酸辣爽脆超上头', ['#242616', '#9E8C2E', '#E8D5B5', '#D93B1E', '#62B356']),
+      d('yg_qiguoji', '汽锅鸡', 'yungui', ['canton'], ['soup', 'gathering'], 'soup', 'light', 'poultry', '不加一滴水纯蒸汽凝汤，鸡汤清澈甘甜', ['#2B2116', '#D9AE5E', '#C98C52', '#F2D59B', '#65B856']),
+      d('yg_douhuamixian', '豆花米线', 'yungui', ['sichuan'], ['breakfast', 'solo_meal', 'carb_party'], 'porridge', 'chili', 'carb_veg', '嫩滑豆花拌冬菜肉帽辣酱，咸辣绵密超满足', ['#331B12', '#B33B18', '#F7F2EA', '#D94E28', '#62B356']),
+
+      // ==================== 11. 中原胃 (8) ====================
+      d('zy_reganmian', '武汉热干面', 'zhongyuan', ['jingjinji'], ['breakfast', 'solo_meal', 'carb_party'], 'noodle', 'sauce', 'carb_veg', '浓香黑芝麻酱裹满筋道碱面，配酸豆角绝了', ['#2E2114', '#9E6B32', '#E8C57A', '#7A4B1E', '#59A84C']),
+      d('zy_hulatang', '逍遥镇胡辣汤', 'zhongyuan', ['shandong'], ['breakfast', 'soup'], 'soup', 'chili', 'beef', '胡椒辛香滚烫浓稠，面筋牛肉木耳暖透全身', ['#2E1E14', '#8C4E20', '#B87B42', '#6E3518', '#62B356']),
+      d('zy_huimian', '河南烩面', 'zhongyuan', ['xibei'], ['solo_meal', 'carb_party', 'soup', 'late_night'], 'noodle', 'light', 'lamb', '奶白羊骨汤配宽厚扯面，海带千张粉条暖心', ['#29221A', '#E2D0B2', '#F7EFE6', '#B36B42', '#62B356']),
+      d('zy_chouguiyu', '徽州臭鳜鱼', 'zhongyuan', ['xiang'], ['gathering', 'rice_killer'], 'stirfry', 'sauce', 'seafood', '闻着微臭吃着奇香，蒜瓣鱼肉红烧浓香下饭', ['#331D12', '#9C3E18', '#E8C29B', '#D94E28', '#62B356']),
+      d('zy_huainan', '淮南牛肉汤', 'zhongyuan', ['xibei'], ['breakfast', 'soup', 'solo_meal', 'late_night'], 'soup', 'chili', 'beef', '牛骨鲜汤配千张粉丝，浇勺辣油配烧饼绝配', ['#331E14', '#C45A24', '#E8D0A7', '#D93B1E', '#62B356']),
+      d('zy_oupaigutang', '莲藕排骨汤', 'zhongyuan', ['canton'], ['soup', 'gathering'], 'soup', 'light', 'pork', '粉糯洪湖莲藕拉出长丝，排骨汤醇厚鲜甜', ['#2B1F1A', '#C99B7A', '#E8C2B2', '#9E5A3E', '#65B856']),
+      d('zy_shaoji', '道口烧鸡', 'zhongyuan', ['shandong'], ['gathering', 'bbq_night', 'street'], 'bbq', 'sauce', 'poultry', '八味香料老汤卤制，酥香软烂咸鲜入骨', ['#301E12', '#964E1C', '#BF6B2E', '#E8B86D', '#62B356']),
+      d('zy_guantangbao', '开封灌汤包', 'zhongyuan', ['jiangzhe'], ['breakfast', 'street', 'solo_meal'], 'snack', 'light', 'pork', '提起来像灯笼放下像菊花，鲜浓肉汁满口香', ['#2B2118', '#8C6238', '#F7EFE6', '#E8B86D', '#D9A86C']),
+
+      // ==================== 12. 新疆胃 (8) ====================
+      d('xj_dapanji', '新疆大盘鸡', 'xinjiang', ['xibei'], ['gathering', 'rice_killer', 'carb_party'], 'hotpot', 'chili', 'poultry', '沙糯土豆配香辣鸡块，拌进宽皮带面封神', ['#381B10', '#B83514', '#E8A23E', '#D94E28', '#4F9E3F']),
+      d('xj_hongliuchuan', '红柳枝烤羊肉串', 'xinjiang', ['xibei', 'dongbei'], ['bbq_night', 'late_night', 'street', 'gathering'], 'bbq', 'smoky', 'lamb', '大块肥瘦相间炭火烤，红柳清香配孜然爆香', ['#361A10', '#8C2E14', '#B84E22', '#E8A85A', '#F2D08A']),
+      d('xj_zhuafan', '新疆手抓饭', 'xinjiang', ['xibei'], ['solo_meal', 'carb_party', 'rice_killer'], 'rice', 'sauce', 'lamb', '羊油胡萝卜葡萄干焖饭，油润喷香配大块羊排', ['#332112', '#C97B24', '#F2C65E', '#9E4620', '#E88A38']),
+      d('xj_kaobaozi', '烤包子', 'xinjiang', ['xibei'], ['breakfast', 'street', 'late_night'], 'snack', 'smoky', 'lamb', '馕坑烤出酥脆金壳，咬开洋葱羊肉滋滋爆汁', ['#302014', '#9C5A24', '#E0A85A', '#8C4320', '#F2D08A']),
+      d('xj_banmian', '过油肉拌面', 'xinjiang', ['xibei'], ['solo_meal', 'carb_party', 'rice_killer'], 'noodle', 'sauce', 'lamb', '手工拉条子筋道弹牙，番茄青椒过油肉超绝', ['#361C12', '#B83E18', '#F7EAD2', '#D94E28', '#4F9E3F']),
+      d('xj_gangzirou', '缸子肉', 'xinjiang', ['xibei'], ['soup', 'solo_meal', 'breakfast'], 'soup', 'light', 'lamb', '搪瓷缸慢炖羊肉胡萝卜，汤清肉烂配馕绝佳', ['#292118', '#D4B07A', '#A65E38', '#E88A38', '#62B356']),
+      d('xj_jiaomaji', '椒麻鸡', 'xinjiang', ['sichuan'], ['bbq_night', 'gathering', 'late_night'], 'stirfry', 'numbing', 'poultry', '手撕皮脆肉嫩，青红椒麻油汁越吃越麻越香', ['#292414', '#9E7B24', '#E8C57A', '#D94E28', '#59A84C']),
+      d('xj_chaomifen', '新疆爆炒米粉', 'xinjiang', ['sichuan', 'xiang'], ['solo_meal', 'late_night', 'carb_party'], 'porridge', 'chili', 'poultry', '粗米粉挂满浓稠红亮辣酱，配馕蘸酱太上头', ['#3D1610', '#B82414', '#F2D2B8', '#E03824', '#59A84C'])
+    ];
+
+    /*************************************************************************
+     * 4. 高颜值「无裂图」分层 SVG 美食插画渲染器 (8 套器皿结构 + 动画热气)
+     *************************************************************************/
+    function renderDishArt(dish) {
+      const [bgTint, broth, main, accent, garnish] = dish.visual;
+      const uid = dish.id + '_' + Math.floor(Math.random() * 9999);
+
+      let content = '';
+      switch (dish.category) {
+        case 'noodle':
+          content = `
+            <circle cx="100" cy="82" r="56" fill="#2B2320" stroke="#E8B86D" stroke-opacity="0.4" stroke-width="2"/>
+            <circle cx="100" cy="82" r="48" fill="${broth}"/>
+            <path d="M66,76 Q82,54 100,74 T134,76" stroke="${main}" stroke-width="6.5" fill="none" stroke-linecap="round"/>
+            <path d="M62,88 Q84,68 102,88 T136,88" stroke="${main}" stroke-width="6.5" fill="none" stroke-linecap="round"/>
+            <path d="M70,100 Q92,84 114,98 T130,98" stroke="${main}" stroke-width="5.5" fill="none" stroke-linecap="round"/>
+            <ellipse cx="82" cy="64" rx="14" ry="9" fill="${accent}" opacity="0.92"/>
+            <ellipse cx="118" cy="68" rx="12" ry="8" fill="${accent}" opacity="0.88"/>
+            <circle cx="96" cy="82" r="3.5" fill="${garnish}"/>
+            <circle cx="108" cy="76" r="3" fill="${garnish}"/>
+            <circle cx="88" cy="94" r="3" fill="${garnish}"/>
+            <line x1="112" y1="22" x2="176" y2="56" stroke="#C89156" stroke-width="3.5" stroke-linecap="round"/>
+            <line x1="118" y1="15" x2="178" y2="46" stroke="#A6723C" stroke-width="3.5" stroke-linecap="round"/>
+          `;
+          break;
+        case 'hotpot':
+          content = `
+            <circle cx="100" cy="84" r="58" fill="#3B2318" stroke="#E8B86D" stroke-width="2.5" stroke-opacity="0.65"/>
+            <rect x="34" y="78" width="12" height="12" rx="4" fill="#B88248"/>
+            <rect x="154" y="78" width="12" height="12" rx="4" fill="#B88248"/>
+            <circle cx="100" cy="84" r="49" fill="${broth}"/>
+            <circle cx="100" cy="84" r="43" fill="${broth}" stroke="${accent}" stroke-opacity="0.35" stroke-width="1.5"/>
+            <circle cx="80" cy="70" r="11" fill="${main}" opacity="0.92"/>
+            <circle cx="118" cy="72" r="10" fill="${accent}" opacity="0.9"/>
+            <circle cx="86" cy="100" r="10" fill="${accent}" opacity="0.85"/>
+            <circle cx="116" cy="98" r="12" fill="${main}" opacity="0.92"/>
+            <circle cx="100" cy="84" r="7" fill="${garnish}" opacity="0.9"/>
+            <circle cx="72" cy="86" r="3.5" fill="#FFF2DC" opacity="0.5"/>
+            <circle cx="128" cy="86" r="2.5" fill="#FFF2DC" opacity="0.45"/>
+          `;
+          break;
+        case 'soup':
+          content = `
+            <circle cx="100" cy="84" r="54" fill="#3D2B22" stroke="#D9A86C" stroke-width="2.2" stroke-opacity="0.5"/>
+            <circle cx="100" cy="84" r="45" fill="${broth}"/>
+            <ellipse cx="100" cy="78" rx="34" ry="22" fill="#FFF7EB" opacity="0.08"/>
+            <ellipse cx="84" cy="78" rx="13" ry="9" fill="${main}" opacity="0.92"/>
+            <ellipse cx="114" cy="88" rx="14" ry="9" fill="${main}" opacity="0.88"/>
+            <circle cx="106" cy="66" r="8" fill="${accent}" opacity="0.9"/>
+            <circle cx="82" cy="98" r="7" fill="${accent}" opacity="0.85"/>
+            <circle cx="98" cy="84" r="3.2" fill="${garnish}"/>
+            <circle cx="110" cy="78" r="2.8" fill="${garnish}"/>
+            <circle cx="92" cy="72" r="2.5" fill="${garnish}"/>
+          `;
+          break;
+        case 'snack':
+          content = `
+            <circle cx="100" cy="84" r="54" fill="#7D522B" stroke="#D9A86C" stroke-width="3"/>
+            <circle cx="100" cy="84" r="45" fill="#332216"/>
+            <g fill="${main}" stroke="${accent}" stroke-width="1.2">
+              <circle cx="82" cy="68" r="15"/>
+              <circle cx="118" cy="68" r="15"/>
+              <circle cx="82" cy="100" r="15"/>
+              <circle cx="118" cy="100" r="15"/>
+            </g>
+            <g fill="${accent}">
+              <circle cx="82" cy="68" r="3"/>
+              <circle cx="118" cy="68" r="3"/>
+              <circle cx="82" cy="100" r="3"/>
+              <circle cx="118" cy="100" r="3"/>
+            </g>
+            <circle cx="100" cy="84" r="3" fill="${garnish}"/>
+          `;
+          break;
+        case 'bbq':
+          content = `
+            <rect x="34" y="42" width="132" height="84" rx="16" fill="#2A201B" stroke="#E8B86D" stroke-opacity="0.4" stroke-width="2"/>
+            <rect x="42" y="50" width="116" height="68" rx="10" fill="${broth}" opacity="0.55"/>
+            <g stroke="#C89156" stroke-width="2.5" stroke-linecap="round">
+              <line x1="46" y1="66" x2="154" y2="66"/>
+              <line x1="46" y1="84" x2="154" y2="84"/>
+              <line x1="46" y1="102" x2="154" y2="102"/>
+            </g>
+            <g fill="${main}">
+              <rect x="60" y="58" width="18" height="15" rx="5"/>
+              <rect x="86" y="58" width="20" height="15" rx="5"/>
+              <rect x="114" y="58" width="18" height="15" rx="5"/>
+              <rect x="64" y="76" width="20" height="15" rx="5"/>
+              <rect x="92" y="76" width="18" height="15" rx="5"/>
+              <rect x="118" y="76" width="18" height="15" rx="5"/>
+              <rect x="60" y="94" width="18" height="15" rx="5"/>
+              <rect x="88" y="94" width="22" height="15" rx="5"/>
+              <rect x="116" y="94" width="18" height="15" rx="5"/>
+            </g>
+            <circle cx="72" cy="65" r="2.2" fill="${garnish}"/>
+            <circle cx="100" cy="83" r="2.5" fill="${garnish}"/>
+            <circle cx="124" cy="101" r="2.2" fill="${garnish}"/>
+          `;
+          break;
+        case 'rice':
+          content = `
+            <circle cx="100" cy="84" r="54" fill="#2C241E" stroke="#E8B86D" stroke-opacity="0.45" stroke-width="2"/>
+            <circle cx="100" cy="84" r="46" fill="${main}"/>
+            <path d="M56,84 A44,44 0 0,1 144,84 Q120,94 100,82 T56,84 Z" fill="${broth}"/>
+            <ellipse cx="86" cy="70" rx="16" ry="10" fill="${accent}"/>
+            <ellipse cx="116" cy="72" rx="14" ry="9" fill="${accent}"/>
+            <circle cx="102" cy="96" r="10" fill="#FFF4E0"/>
+            <circle cx="102" cy="96" r="5" fill="#F29F05"/>
+            <circle cx="80" cy="88" r="3" fill="${garnish}"/>
+            <circle cx="122" cy="88" r="3" fill="${garnish}"/>
+          `;
+          break;
+        case 'porridge':
+          content = `
+            <circle cx="100" cy="84" r="54" fill="#2A3236" stroke="#E8B86D" stroke-opacity="0.45" stroke-width="2"/>
+            <circle cx="100" cy="84" r="46" fill="${broth}"/>
+            <path d="M68,78 Q88,62 108,78 T132,80" stroke="${main}" stroke-width="8" fill="none" stroke-linecap="round" opacity="0.92"/>
+            <path d="M72,94 Q96,80 124,94" stroke="${main}" stroke-width="7" fill="none" stroke-linecap="round" opacity="0.88"/>
+            <circle cx="84" cy="72" r="6" fill="${accent}"/>
+            <circle cx="116" cy="84" r="6" fill="${accent}"/>
+            <circle cx="98" cy="82" r="3.5" fill="${garnish}"/>
+            <circle cx="108" cy="72" r="3" fill="${garnish}"/>
+            <circle cx="88" cy="96" r="3" fill="${garnish}"/>
+          `;
+          break;
+        default: // stirfry
+          content = `
+            <ellipse cx="100" cy="86" rx="60" ry="48" fill="#2B221D" stroke="#E8B86D" stroke-opacity="0.45" stroke-width="2"/>
+            <ellipse cx="100" cy="86" rx="50" ry="39" fill="${broth}" opacity="0.85"/>
+            <ellipse cx="80" cy="78" rx="16" ry="11" fill="${main}" transform="rotate(-14 80 78)"/>
+            <ellipse cx="116" cy="76" rx="15" ry="11" fill="${main}" transform="rotate(16 116 76)"/>
+            <ellipse cx="98" cy="96" rx="18" ry="12" fill="${main}"/>
+            <circle cx="96" cy="74" r="8" fill="${accent}"/>
+            <circle cx="122" cy="94" r="7" fill="${accent}"/>
+            <circle cx="76" cy="96" r="7" fill="${accent}"/>
+            <circle cx="102" cy="84" r="3.2" fill="${garnish}"/>
+            <circle cx="88" cy="86" r="2.8" fill="${garnish}"/>
+            <circle cx="114" cy="82" r="2.8" fill="${garnish}"/>
+          `;
+      }
+
+      return `
+        <svg viewBox="0 0 200 160" class="w-full h-full block" preserveAspectRatio="xMidYMid slice">
+          <defs>
+            <radialGradient id="bg_${uid}" cx="50%" cy="45%" r="65%">
+              <stop offset="0%" stop-color="${bgTint}"/>
+              <stop offset="100%" stop-color="#140F0C"/>
+            </radialGradient>
+            <radialGradient id="spot_${uid}" cx="50%" cy="42%" r="55%">
+              <stop offset="0%" stop-color="#FFD4A3" stop-opacity="0.16"/>
+              <stop offset="100%" stop-color="#000000" stop-opacity="0.32"/>
+            </radialGradient>
+          </defs>
+          <rect width="200" height="160" fill="url(#bg_${uid})"/>
+          ${content}
+          <!-- 轻柔飘动热气 -->
+          <path d="M84,38 Q78,24 86,14" stroke="#FFF4E6" stroke-width="2" fill="none" stroke-linecap="round" class="steam-1"/>
+          <path d="M102,34 Q108,20 100,10" stroke="#FFF4E6" stroke-width="2" fill="none" stroke-linecap="round" class="steam-2"/>
+          <path d="M118,38 Q124,24 116,14" stroke="#FFF4E6" stroke-width="1.8" fill="none" stroke-linecap="round" class="steam-3"/>
+          <rect width="200" height="160" fill="url(#spot_${uid})"/>
+        </svg>
+      `;
+    }
+
+    /*************************************************************************
+     * 5. 防重复、防撞菜智能抽题引擎
+     *************************************************************************/
+    const STORAGE_RECENT_KEY = 'gastro_recent_dishes_v1';
+    const STORAGE_UNLOCK_KEY = 'gastro_unlocked_regions_v1';
+
+    function shuffle(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    class QuizEngine {
+      constructor() {
+        this.reset();
+      }
+
+      reset() {
+        // 从 10 个场景中抽取 8 个并按日常时间轴排序
+        this.scenes = shuffle(SCENES).slice(0, 8).sort((a, b) => a.order - b.order);
+        this.currentIndex = 0;
+        this.shownDishIds = new Set(); // 本局已曝光（含换一批跳过的）
+        this.regionExposure = {};
+        REGION_IDS.forEach(r => (this.regionExposure[r] = 0));
+
+        // 读取最近 2 局记录以降低旧菜权重
+        try {
+          const saved = JSON.parse(localStorage.getItem(STORAGE_RECENT_KEY) || '[]');
+          this.recentHistory = new Set(Array.isArray(saved) ? saved : []);
+        } catch {
+          this.recentHistory = new Set();
+        }
+
+        // 每题状态：{ options: Dish[4], selected: Dish|null, refreshesLeft: 2 }
+        this.questions = this.scenes.map(() => ({ options: null, selected: null, refreshesLeft: 2 }));
+        this.generateOptionsFor(0);
+      }
+
+      generateOptionsFor(qIdx) {
+        const scene = this.scenes[qIdx];
+        // 候选池：排除本局已展示菜品
+        let pool = DISHES.filter(dish => !this.shownDishIds.has(dish.id));
+        if (pool.length < 4) pool = [...DISHES]; // 极端兜底
+
+        // 为候选菜打分：优先匹配当前场景 + 未在历史局出现 + 曝光最少的地域
+        const scoredPool = pool.map(dish => {
+          const sceneMatch = dish.sceneTags.includes(scene.id) ? 3.5 : 0;
+          const novelty = this.recentHistory.has(dish.id) ? 0 : 2.0;
+          const exposurePenalty = (this.regionExposure[dish.regionId] || 0) * 1.1;
+          const jitter = Math.random() * 1.8;
+          return { dish, weight: sceneMatch + novelty - exposurePenalty + jitter };
+        }).sort((a, b) => b.weight - a.weight).map(x => x.dish);
+
+        // 四级平滑降级约束求解，绝不死循环
+        const pickWithConstraints = (strictCategory, minFlavors, strictIngredient) => {
+          const chosen = [];
+          const usedRegions = new Set();
+          const usedCats = new Set();
+          const usedIngs = new Set();
+          const usedFlavors = new Set();
+
+          for (const dish of scoredPool) {
+            if (chosen.length === 4) break;
+            if (usedRegions.has(dish.regionId)) continue;
+            if (strictCategory && !scene.isSpecialty && usedCats.has(dish.category)) continue;
+            if (strictIngredient && usedIngs.has(dish.ingredient)) continue;
+
+            // 若已有 3 道且风味种类不足，强制第 4 道补足不同风味
+            if (chosen.length === 3 && usedFlavors.size < minFlavors - 1 && usedFlavors.has(dish.flavor)) continue;
+
+            chosen.push(dish);
+            usedRegions.add(dish.regionId);
+            usedCats.add(dish.category);
+            usedIngs.add(dish.ingredient);
+            usedFlavors.add(dish.flavor);
+          }
+          if (chosen.length === 4 && usedFlavors.size >= minFlavors) return chosen;
+          return null;
+        };
+
+        let picked =
+          pickWithConstraints(true, 3, true) ||
+          pickWithConstraints(true, 3, false) ||
+          pickWithConstraints(true, 2, false) ||
+          pickWithConstraints(false, 2, false) ||
+          scoredPool.slice(0, 4);
+
+        picked = shuffle(picked);
+        picked.forEach(dish => {
+          this.shownDishIds.add(dish.id);
+          this.regionExposure[dish.regionId] = (this.regionExposure[dish.regionId] || 0) + 1;
+        });
+
+        this.questions[qIdx].options = picked;
+      }
+
+      refreshCurrent() {
+        const q = this.questions[this.currentIndex];
+        if (q.refreshesLeft <= 0) return false;
+        q.refreshesLeft -= 1;
+        q.selected = null;
+        this.generateOptionsFor(this.currentIndex);
+        return true;
+      }
+
+      selectDish(dishId) {
+        const q = this.questions[this.currentIndex];
+        const dish = q.options.find(d => d.id === dishId);
+        if (!dish) return false;
+        q.selected = dish;
+        return true;
+      }
+
+      saveSessionHistory() {
+        try {
+          const prev = JSON.parse(localStorage.getItem(STORAGE_RECENT_KEY) || '[]');
+          const curr = Array.from(this.shownDishIds);
+          // 保留最近 2 局（约 64 道）
+          const merged = [...curr, ...(Array.isArray(prev) ? prev : [])].slice(0, 64);
+          localStorage.setItem(STORAGE_RECENT_KEY, JSON.stringify(merged));
+        } catch {}
+      }
+    }
+
+    /*************************************************************************
+     * 6. 计分模型、六维雷达与好友契合度计算
+     *************************************************************************/
+    function calculateReport(selectedDishes) {
+      const scores = {};
+      REGION_IDS.forEach(r => (scores[r] = 0));
+
+      // 六维风味原始分
+      const radar = { spicy: 15, umami: 20, carb: 20, sauce: 15, sour: 12, sweet: 15 };
+
+      selectedDishes.forEach(dish => {
+        scores[dish.regionId] += 1.0;
+        dish.secondaryRegionIds.forEach(sec => {
+          if (scores[sec] !== undefined) scores[sec] += 0.35;
+        });
+
+        // 累加六维雷达
+        if (dish.flavor === 'numbing') { radar.spicy += 15; radar.sauce += 5; }
+        if (dish.flavor === 'chili')   { radar.spicy += 14; radar.sauce += 6; }
+        if (dish.flavor === 'sour')    { radar.sour += 16; radar.spicy += 5; }
+        if (dish.flavor === 'light')   { radar.umami += 16; }
+        if (dish.flavor === 'sweet')   { radar.sweet += 16; radar.umami += 6; }
+        if (dish.flavor === 'sauce')   { radar.sauce += 15; radar.umami += 6; }
+        if (dish.flavor === 'smoky')   { radar.sauce += 12; radar.spicy += 7; }
+
+        if (['noodle', 'rice', 'porridge', 'snack'].includes(dish.category)) radar.carb += 11;
+        if (['soup', 'hotpot'].includes(dish.category)) radar.umami += 8;
+      });
+
+      const total = Object.values(scores).reduce((a, b) => a + b, 0) || 1;
+      const ranked = REGION_IDS.map(id => ({
+        id,
+        region: REGIONS[id],
+        score: scores[id],
+        pct: Math.round((scores[id] / total) * 100)
+      })).filter(x => x.score > 0).sort((a, b) => b.score - a.score);
+
+      // 修正百分比和为 100
+      const sumPct = ranked.reduce((a, b) => a + b.pct, 0);
+      if (ranked.length > 0 && sumPct !== 100) {
+        ranked[0].pct += (100 - sumPct);
+      }
+
+      const top1 = ranked[0];
+      const top2 = ranked[1] || null;
+
+      // 纯血 / 混血称号判定
+      let bloodBadge = '江湖风味胃';
+      let hybridSub = '';
+      if (top1.pct >= 52) {
+        bloodBadge = `纯血${top1.region.stamp}原住民`;
+      } else if (top1.pct < 45 && top2 && top2.pct >= 22) {
+        bloodBadge = '双胃混血江湖人';
+        hybridSub = `${top1.region.name} × ${top2.region.name} · 混血江湖胃`;
+      }
+
+      // 归一化六维雷达 0-100
+      const clamp = v => Math.max(18, Math.min(98, Math.round(v)));
+      const radarData = [
+        { label: '辣度耐受', val: clamp(radar.spicy) },
+        { label: '鲜味执念', val: clamp(radar.umami) },
+        { label: '碳水依赖', val: clamp(radar.carb) },
+        { label: '酱香重口', val: clamp(radar.sauce) },
+        { label: '酸爽偏好', val: clamp(radar.sour) },
+        { label: '甜咸倾向', val: clamp(radar.sweet) }
+      ];
+
+      return { top1, top2, ranked, bloodBadge, hybridSub, radarData, selectedDishes };
+    }
+
+    // 计算好友干饭契合度
+    function calcFriendCompat(myReport, friendShare) {
+      if (!friendShare || !REGIONS[friendShare.r1]) return null;
+      const myR1 = myReport.top1.id;
+      const myR2 = myReport.top2 ? myReport.top2.id : '';
+      const fR1 = friendShare.r1;
+      const fR2 = friendShare.r2 || '';
+
+      // 味系亲缘分组
+      const spicyGroup = new Set(['sichuan', 'xiang', 'yungui', 'xinjiang']);
+      const freshGroup = new Set(['canton', 'mintai', 'jiangzhe']);
+      const heartyGroup = new Set(['shandong', 'jingjinji', 'dongbei', 'xibei', 'zhongyuan']);
+
+      let score = 62;
+      if (myR1 === fR1) score = 96;
+      else if (myR1 === fR2 || myR2 === fR1) score = 88;
+      else if (
+        (spicyGroup.has(myR1) && spicyGroup.has(fR1)) ||
+        (freshGroup.has(myR1) && freshGroup.has(fR1)) ||
+        (heartyGroup.has(myR1) && heartyGroup.has(fR1))
+      ) score = 82;
+      else if (spicyGroup.has(myR1) && freshGroup.has(fR1) || freshGroup.has(myR1) && spicyGroup.has(fR1)) {
+        score = 54;
+      } else {
+        score = 71;
+      }
+
+      let comment = '';
+      if (score >= 90) comment = '天生绝配饭搭子！点菜根本不用商量，闭眼盲点都能吃到一起！';
+      else if (score >= 80) comment = '高度契合的干饭拍档！口味默契度拉满，聚餐永远不会冷场。';
+      else if (score >= 68) comment = '互补型神仙搭子！你点硬菜 TA 点汤，一桌菜刚好荤素清浓平衡。';
+      else comment = '南北味蕾大碰撞！建议直接点鸳鸯锅，各吃各的才不打架，顺便互相种草！';
+
+      return {
+        score,
+        myName: REGIONS[myR1].name,
+        friendName: REGIONS[fR1].name,
+        comment
+      };
+    }
+
+    /*************************************************************************
+     * 7. 纯 SVG 六维雷达图渲染
+     *************************************************************************/
+    function renderRadarSVG(radarData) {
+      const cx = 140, cy = 115, maxR = 76;
+      const n = radarData.length;
+      const angle = i => (Math.PI * 2 * i) / n - Math.PI / 2;
+      const pt = (i, r) => [cx + r * Math.cos(angle(i)), cy + r * Math.sin(angle(i))];
+
+      let grid = '';
+      [0.33, 0.66, 1].forEach(ratio => {
+        const pts = radarData.map((_, i) => pt(i, maxR * ratio).join(',')).join(' ');
+        grid += `<polygon points="${pts}" fill="none" stroke="rgba(232,184,109,0.16)" stroke-width="1"/>`;
+      });
+
+      let axes = '';
+      let labels = '';
+      radarData.forEach((d, i) => {
+        const [x, y] = pt(i, maxR);
+        axes += `<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="rgba(232,184,109,0.14)" stroke-width="1"/>`;
+        const [lx, ly] = pt(i, maxR + 22);
+        labels += `<text x="${lx}" y="${ly + 4}" text-anchor="middle" fill="#D6C8BC" font-size="11">${d.label}</text>`;
+      });
+
+      const dataPts = radarData.map((d, i) => pt(i, (d.val / 100) * maxR).join(',')).join(' ');
+      const dots = radarData.map((d, i) => {
+        const [x, y] = pt(i, (d.val / 100) * maxR);
+        return `<circle cx="${x}" cy="${y}" r="3.5" fill="#E8B86D" stroke="#15100D" stroke-width="1.5"/>`;
+      }).join('');
+
+      return `
+        ${grid}
+        ${axes}
+        <polygon points="${dataPts}" fill="rgba(217,78,40,0.34)" stroke="#E8B86D" stroke-width="2"/>
+        ${dots}
+        ${labels}
+      `;
+    }
+
+    /*************************************************************************
+     * 8. 9:16 高清 2x Canvas 战绩分享海报生成器
+     *************************************************************************/
+    function generatePosterDataURL(report) {
+      const W = 750, H = 1334;
+      const canvas = document.createElement('canvas');
+      canvas.width = W;
+      canvas.height = H;
+      const ctx = canvas.getContext('2d');
+
+      const roundRect = (x, y, w, h, r) => {
+        ctx.beginPath();
+        ctx.moveTo(x + r, y);
+        ctx.arcTo(x + w, y, x + w, y + h, r);
+        ctx.arcTo(x + w, y + h, x, y + h, r);
+        ctx.arcTo(x, y + h, x, y, r);
+        ctx.arcTo(x, y, x + w, y, r);
+        ctx.closePath();
+      };
+
+      // 1. 深夜食堂暗色渐变背景
+      const bg = ctx.createLinearGradient(0, 0, 0, H);
+      bg.addColorStop(0, '#221712');
+      bg.addColorStop(0.5, '#15100D');
+      bg.addColorStop(1, '#100C09');
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, W, H);
+
+      // 细金外框
+      roundRect(28, 28, W - 56, H - 56, 36);
+      ctx.strokeStyle = 'rgba(232,184,109,0.28)';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      // 顶部标题
+      ctx.fillStyle = '#E8B86D';
+      ctx.font = '600 24px system-ui, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('✦ 你的胃属于哪片江湖 · 测胃战绩 ✦', W / 2, 92);
+
+      // 圆形朱红印章
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(W / 2, 200, 68, 0, Math.PI * 2);
+      const sealGrad = ctx.createRadialGradient(W / 2 - 18, 180, 8, W / 2, 200, 68);
+      sealGrad.addColorStop(0, '#E85D36');
+      sealGrad.addColorStop(1, '#B33214');
+      ctx.fillStyle = sealGrad;
+      ctx.fill();
+      ctx.lineWidth = 3;
+      ctx.strokeStyle = 'rgba(255,232,214,0.4)';
+      ctx.stroke();
+      ctx.fillStyle = '#FFF7EE';
+      ctx.font = '900 40px "Noto Serif SC", serif';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(report.top1.region.stamp, W / 2, 202);
+      ctx.restore();
+
+      // 主胃籍名称与占比
+      ctx.textBaseline = 'alphabetic';
+      ctx.fillStyle = '#F7EFE6';
+      ctx.font = '900 64px "Noto Serif SC", serif';
+      ctx.fillText(report.top1.region.name, W / 2, 344);
+
+      ctx.fillStyle = '#E8B86D';
+      ctx.font = '600 26px system-ui, sans-serif';
+      ctx.fillText(`${report.top1.region.provinces}  ·  ${report.bloodBadge}`, W / 2, 392);
+
+      // 评语卡片
+      roundRect(60, 430, W - 120, 140, 24);
+      ctx.fillStyle = '#221A14';
+      ctx.fill();
+      ctx.fillStyle = '#F7EFE6';
+      ctx.font = '700 28px "Noto Serif SC", serif';
+      ctx.fillText(`“${report.top1.region.headline}”`, W / 2, 488);
+
+      // 自动换行评语
+      ctx.fillStyle = '#C7B8AC';
+      ctx.font = '400 22px system-ui, sans-serif';
+      const desc = report.top1.region.desc;
+      ctx.fillText(desc.slice(0, 24), W / 2, 532);
+      ctx.fillText(desc.slice(24, 48) + (desc.length > 48 ? '...' : ''), W / 2, 560);
+
+      // 口味成分条
+      ctx.textAlign = 'left';
+      ctx.fillStyle = '#E8B86D';
+      ctx.font = '600 24px system-ui, sans-serif';
+      ctx.fillText('口味成分构成', 64, 626);
+
+      const barX = 64, barY = 646, barW = W - 128, barH = 22;
+      let curX = barX;
+      report.ranked.slice(0, 4).forEach((item, idx) => {
+        const segW = idx === Math.min(3, report.ranked.length - 1) ? (barX + barW - curX) : Math.max(20, (item.pct / 100) * barW);
+        ctx.fillStyle = item.region.color;
+        ctx.fillRect(curX, barY, segW, barH);
+        curX += segW;
+      });
+
+      // 图例
+      ctx.font = '500 22px system-ui, sans-serif';
+      let legX = 64;
+      report.ranked.slice(0, 4).forEach(item => {
+        ctx.fillStyle = item.region.color;
+        ctx.beginPath();
+        ctx.arc(legX + 8, 696, 7, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#D6C8BC';
+        const txt = `${item.region.name} ${item.pct}%`;
+        ctx.fillText(txt, legX + 22, 704);
+        legX += ctx.measureText(txt).width + 40;
+      });
+
+      // 4 道本命代表菜
+      ctx.fillStyle = '#E8B86D';
+      ctx.font = '600 24px system-ui, sans-serif';
+      ctx.fillText('本局亲选本命菜', 64, 772);
+
+      const top4Dishes = report.selectedDishes.slice(0, 4);
+      top4Dishes.forEach((dish, i) => {
+        const col = i % 2;
+        const row = Math.floor(i / 2);
+        const cx = 64 + col * 320;
+        const cy = 796 + row * 110;
+        roundRect(cx, cy, 300, 92, 18);
+        ctx.fillStyle = '#2C221B';
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(232,184,109,0.22)';
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+
+        ctx.fillStyle = '#F7EFE6';
+        ctx.font = '700 26px "Noto Serif SC", serif';
+        ctx.fillText(dish.name, cx + 22, cy + 42);
+        ctx.fillStyle = '#A8988A';
+        ctx.font = '400 19px system-ui, sans-serif';
+        ctx.fillText(dish.tagline.slice(0, 12), cx + 22, cy + 72);
+      });
+
+      // 本地人隐藏吃法
+      roundRect(64, 1040, W - 128, 124, 20);
+      ctx.fillStyle = '#221A14';
+      ctx.fill();
+      ctx.fillStyle = '#E8B86D';
+      ctx.font = '600 22px system-ui, sans-serif';
+      ctx.fillText('🥢 本地人隐藏吃法', 88, 1078);
+      ctx.fillStyle = '#D6C8BC';
+      ctx.font = '400 20px system-ui, sans-serif';
+      const tip = report.top1.region.secretTip;
+      ctx.fillText(tip.slice(0, 26), 88, 1114);
+      ctx.fillText(tip.slice(26, 52) + (tip.length > 52 ? '...' : ''), 88, 1144);
+
+      // 底部挑战宣言
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#D94E28';
+      ctx.font = '700 26px "Noto Serif SC", serif';
+      ctx.fillText('快来测测你是什么胃，看咱俩能不能吃到一起！', W / 2, 1236);
+      ctx.fillStyle = '#7D6E62';
+      ctx.font = '400 20px system-ui, sans-serif';
+      ctx.fillText('12 大地域菜系 · 96 道地道菜 · 你的胃属于哪片江湖', W / 2, 1274);
+
+      return canvas.toDataURL('image/png');
+    }
+
+    /*************************************************************************
+     * 9. 应用状态与 UI 控制器
+     *************************************************************************/
+    const engine = new QuizEngine();
+    let currentReport = null;
+    let friendShare = null;
+    let isTransitioning = false;
+
+    const $ = id => document.getElementById(id);
+
+    function showToast(msg) {
+      const t = $('toast');
+      t.textContent = msg;
+      t.classList.remove('opacity-0');
+      clearTimeout(t._timer);
+      t._timer = setTimeout(() => t.classList.add('opacity-0'), 2200);
+    }
+
+    function getUnlockedRegions() {
+      try {
+        const arr = JSON.parse(localStorage.getItem(STORAGE_UNLOCK_KEY) || '[]');
+        return new Set(Array.isArray(arr) ? arr : []);
+      } catch {
+        return new Set();
+      }
+    }
+
+    function unlockRegion(regionId) {
+      const set = getUnlockedRegions();
+      set.add(regionId);
+      try {
+        localStorage.setItem(STORAGE_UNLOCK_KEY, JSON.stringify(Array.from(set)));
+      } catch {}
+      updateUnlockCounters();
+    }
+
+    function updateUnlockCounters() {
+      const count = getUnlockedRegions().size;
+      $('home-unlock-text').textContent = `图鉴 ${count}/12`;
+      $('report-unlock-badge').textContent = `已解锁 ${count}/12 个胃籍`;
+    }
+
+    // 解析 URL 分享参数 (#share=region1:pct1:region2:pct2)
+    function parseShareHash() {
+      const hash = window.location.hash || '';
+      const match = hash.match(/share=([a-z]+):(\d+)(?::([a-z]*):(\d*))?/i);
+      if (match && REGIONS[match[1]]) {
+        friendShare = {
+          r1: match[1],
+          p1: Number(match[2]) || 50,
+          r2: match[3] && REGIONS[match[3]] ? match[3] : '',
+          p2: Number(match[4]) || 0
+        };
+        const r = REGIONS[friendShare.r1];
+        $('challenge-seal').textContent = r.stamp;
+        $('challenge-desc').textContent = `TA 测出了【${r.name}】(${friendShare.p1}%)，测测你们能不能吃到一起！`;
+        $('home-challenge-banner').classList.remove('hidden');
+      }
+    }
+
+    function switchView(viewId) {
+      ['view-home', 'view-quiz', 'view-report'].forEach(id => {
+        $(id).classList.toggle('hidden', id !== viewId);
+      });
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+
+    // 渲染当前题目
+    function renderQuestion() {
+      const idx = engine.currentIndex;
+      const scene = engine.scenes[idx];
+      const q = engine.questions[idx];
+
+      $('quiz-progress-label').textContent = `第 ${idx + 1}/8 题 · ${scene.label}`;
+      $('quiz-scene-title').textContent = scene.title;
+      $('quiz-scene-sub').textContent = scene.sub;
+
+      // 顶部圆点进度
+      $('quiz-dots').innerHTML = engine.scenes.map((_, i) => {
+        const cls = i < idx ? 'bg-[#E8B86D] w-2' : i === idx ? 'bg-[#D94E28] w-4' : 'bg-[#2C221B] w-2';
+        return `<span class="h-2 rounded-full transition-all ${cls}"></span>`;
+      }).join('');
+
+      // 2x2 菜品卡片（不泄露地域名）
+      $('quiz-grid').innerHTML = q.options.map(dish => {
+        const isSel = q.selected && q.selected.id === dish.id;
+        return `
+          <button data-dish="${dish.id}" class="dish-card ${isSel ? 'selected' : ''} rounded-2xl overflow-hidden text-left flex flex-col">
+            <div class="relative w-full aspect-[5/4] bg-[#15100D] overflow-hidden">
+              ${renderDishArt(dish)}
+              <span class="absolute top-2 left-2 px-2 py-0.5 rounded-full bg-black/55 backdrop-blur-xs text-[10px] text-[#E8B86D] border border-[#E8B86D]/25">
+                ${FLAVOR_LABELS[dish.flavor]}
+              </span>
+            </div>
+            <div class="p-2.5 flex-1 flex flex-col justify-between">
+              <div class="font-serif-cn text-[15px] font-bold text-[#F7EFE6] leading-tight">${dish.name}</div>
+              <div class="text-[11px] text-[#A8988A] mt-1 leading-snug line-clamp-2">${dish.tagline}</div>
+            </div>
+          </button>
+        `;
+      }).join('');
+
+      // 绑定点击事件
+      $('quiz-grid').querySelectorAll('button[data-dish]').forEach(btn => {
+        btn.addEventListener('click', () => handleSelectDish(btn.dataset.dish, btn));
+      });
+
+      // 按钮状态
+      $('btn-prev-q').disabled = idx === 0;
+      $('btn-refresh-q').disabled = q.refreshesLeft <= 0;
+      $('refresh-label').textContent = q.refreshesLeft > 0
+        ? `都不想吃 · 换一批 (剩${q.refreshesLeft}次)`
+        : '本题已换完，选个最顺眼的吧';
+    }
+
+    function handleSelectDish(dishId, cardEl) {
+      if (isTransitioning) return;
+      isTransitioning = true;
+      navigator.vibrate?.(12);
+
+      // 高亮选中态
+      $('quiz-grid').querySelectorAll('.dish-card').forEach(el => el.classList.remove('selected'));
+      cardEl.classList.add('selected');
+      engine.selectDish(dishId);
+
+      setTimeout(() => {
+        isTransitioning = false;
+        if (engine.currentIndex < 7) {
+          engine.currentIndex += 1;
+          if (!engine.questions[engine.currentIndex].options) {
+            engine.generateOptionsFor(engine.currentIndex);
+          }
+          renderQuestion();
+        } else {
+          finishQuiz();
+        }
+      }, 260);
+    }
+
+    function finishQuiz() {
+      engine.saveSessionHistory();
+      const chosen = engine.questions.map(q => q.selected).filter(Boolean);
+      currentReport = calculateReport(chosen);
+      unlockRegion(currentReport.top1.id);
+
+      // 填充揭晓弹窗
+      const topDish = chosen.find(d => d.regionId === currentReport.top1.id) || chosen[0];
+      $('reveal-art').innerHTML = renderDishArt(topDish);
+      $('reveal-stamp').textContent = currentReport.top1.region.stamp;
+      $('reveal-pct-label').textContent = `— 你的胃籍是 · ${currentReport.top1.pct}%`;
+      $('reveal-name').textContent = currentReport.top1.region.name;
+      $('reveal-provinces').textContent = currentReport.top1.region.provinces;
+      $('reveal-tagline').textContent = currentReport.top1.region.headline;
+      $('reveal-top3').innerHTML = currentReport.ranked.slice(0, 3).map(item =>
+        `<span><i class="inline-block w-1.5 h-1.5 rounded-full mr-1" style="background:${item.region.color}"></i>${item.region.stamp} ${item.pct}%</span>`
+      ).join('');
+
+      $('modal-reveal').classList.remove('hidden');
+    }
+
+    function renderFullReport() {
+      const r = currentReport;
+      if (!r) return;
+
+      // 好友契合度
+      const compat = calcFriendCompat(r, friendShare);
+      if (compat) {
+        $('report-compat-card').classList.remove('hidden');
+        $('compat-score').textContent = `${compat.score}%`;
+        $('compat-vs').textContent = `你的【${compat.myName}】 × 好友的【${compat.friendName}】`;
+        $('compat-comment').textContent = compat.comment;
+      } else {
+        $('report-compat-card').classList.add('hidden');
+      }
+
+      // 主胃籍卡片
+      $('report-seal').textContent = r.top1.region.stamp;
+      $('report-blood-badge').textContent = r.bloodBadge;
+      $('report-title').textContent = r.top1.region.name;
+      $('report-provinces').textContent = r.top1.region.provinces;
+      if (r.hybridSub) {
+        $('report-hybrid-sub').textContent = `✦ ${r.hybridSub}`;
+        $('report-hybrid-sub').classList.remove('hidden');
+      } else {
+        $('report-hybrid-sub').classList.add('hidden');
+      }
+      $('report-headline').textContent = r.top1.region.headline;
+      $('report-desc').textContent = r.top1.region.desc;
+
+      // 成分彩条与图例
+      $('report-ratio-bar').innerHTML = r.ranked.slice(0, 4).map(item =>
+        `<div style="width:${item.pct}%;background:${item.region.color}"></div>`
+      ).join('');
+      $('report-ratio-legend').innerHTML = r.ranked.slice(0, 4).map(item =>
+        `<span class="flex items-center gap-1"><i class="w-2 h-2 rounded-full inline-block" style="background:${item.region.color}"></i>${item.region.name} ${item.pct}%</span>`
+      ).join('');
+
+      // 六维雷达图
+      $('report-radar-svg').innerHTML = renderRadarSVG(r.radarData);
+
+      // 8 道本命菜单
+      $('report-menu-list').innerHTML = r.selectedDishes.map(dish => `
+        <div class="w-32 shrink-0 rounded-2xl overflow-hidden bg-[#221A14] border border-[#E8B86D]/15">
+          <div class="w-full h-24 bg-[#15100D]">${renderDishArt(dish)}</div>
+          <div class="p-2">
+            <div class="font-serif-cn text-xs font-bold text-[#F7EFE6] truncate">${dish.name}</div>
+            <div class="text-[10px] text-[#A8988A] mt-0.5 line-clamp-2 leading-tight">${dish.tagline}</div>
+          </div>
+        </div>
+      `).join('');
+
+      // 本地人秘籍
+      $('report-secret-tip').textContent = r.top1.region.secretTip;
+      const stars = n => '●'.repeat(n) + '<span class="opacity-25">' + '●'.repeat(5 - n) + '</span>';
+      $('report-rice-stars').innerHTML = stars(r.top1.region.riceIdx);
+      $('report-carb-stars').innerHTML = stars(r.top1.region.carbIdx);
+
+      // 12 大地域图鉴
+      const unlocked = getUnlockedRegions();
+      $('report-atlas-grid').innerHTML = REGION_IDS.map(id => {
+        const reg = REGIONS[id];
+        const isCurrent = id === r.top1.id;
+        const isUnlocked = unlocked.has(id);
+        const repDish = DISHES.find(d => d.regionId === id);
+        return `
+          <button data-region="${id}" class="text-left rounded-2xl overflow-hidden bg-[#221A14] border ${isCurrent ? 'border-[#E8B86D] ring-1 ring-[#E8B86D]/50' : 'border-[#E8B86D]/12'} active:scale-[0.98] transition relative">
+            <div class="w-full h-20 bg-[#15100D] relative ${isUnlocked ? '' : 'opacity-65'}">
+              ${renderDishArt(repDish)}
+              <span class="absolute top-1.5 left-1.5 px-1.5 py-0.5 rounded text-[10px] font-bold text-white" style="background:${reg.color}">${reg.stamp}</span>
+              ${isCurrent ? '<span class="absolute top-1.5 right-1.5 px-1.5 py-0.5 rounded bg-[#E8B86D] text-[#15100D] text-[10px] font-bold">你在这</span>' : ''}
+            </div>
+            <div class="p-2.5">
+              <div class="flex items-center justify-between">
+                <span class="font-serif-cn text-sm font-bold text-[#F7EFE6]">${reg.name}</span>
+                <span class="text-[10px] text-[#A8988A]">${isUnlocked ? '已解锁' : '点击看菜'}</span>
+              </div>
+              <div class="text-[10px] text-[#A8988A] truncate mt-0.5">${reg.provinces}</div>
+            </div>
+          </button>
+        `;
+      }).join('');
+
+      $('report-atlas-grid').querySelectorAll('button[data-region]').forEach(btn => {
+        btn.addEventListener('click', () => openRegionDrawer(btn.dataset.region));
+      });
+
+      updateUnlockCounters();
+    }
+
+    // 底部地域详情抽屉
+    function openRegionDrawer(regionId) {
+      const reg = REGIONS[regionId];
+      if (!reg) return;
+      $('drawer-seal').textContent = reg.stamp;
+      $('drawer-title').textContent = reg.name;
+      $('drawer-provinces').textContent = reg.provinces;
+      $('drawer-desc').textContent = reg.desc;
+      $('drawer-tip').textContent = reg.secretTip;
+
+      const list = DISHES.filter(d => d.regionId === regionId);
+      $('drawer-dishes').innerHTML = list.map(dish => `
+        <div class="rounded-xl overflow-hidden bg-[#261E18] border border-[#E8B86D]/12">
+          <div class="w-full h-20 bg-[#15100D]">${renderDishArt(dish)}</div>
+          <div class="p-2">
+            <div class="font-serif-cn text-xs font-bold text-[#F7EFE6]">${dish.name}</div>
+            <div class="text-[10px] text-[#A8988A] mt-0.5 line-clamp-2">${dish.tagline}</div>
+          </div>
+        </div>
+      `).join('');
+
+      const drawer = $('drawer-region');
+      drawer.classList.remove('hidden');
+      requestAnimationFrame(() => {
+        $('drawer-backdrop').classList.remove('opacity-0');
+        $('drawer-panel').classList.remove('translate-y-full');
+      });
+    }
+
+    function closeRegionDrawer() {
+      $('drawer-backdrop').classList.add('opacity-0');
+      $('drawer-panel').classList.add('translate-y-full');
+      setTimeout(() => $('drawer-region').classList.add('hidden'), 280);
+    }
+
+    // 分享挑战链接
+    async function shareChallenge() {
+      if (!currentReport) return;
+      const r1 = currentReport.top1;
+      const r2 = currentReport.top2;
+      const hash = `#share=${r1.id}:${r1.pct}${r2 ? `:${r2.id}:${r2.pct}` : ''}`;
+      const baseUrl = window.location.href.split('#')[0];
+      const shareUrl = baseUrl + hash;
+      const shareText = `我在《你的胃属于哪片江湖》测出了【${r1.region.name}】(${r1.pct}%)！“${r1.region.headline}” 快来测测咱俩的干饭契合度：${shareUrl}`;
+
+      if (navigator.share) {
+        try {
+          await navigator.share({ title: '你的胃属于哪片江湖', text: shareText, url: shareUrl });
+          return;
+        } catch {}
+      }
+
+      // 降级使用 execCommand('copy') 兼容 iFrame 与移动端浏览器
+      const ta = document.createElement('textarea');
+      ta.value = shareText;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('已复制挑战文案与专属链接，快去发给好友吧！');
+      } catch {
+        showToast('请手动复制浏览器地址栏链接分享');
+      }
+      document.body.removeChild(ta);
+    }
+
+    // 绑定所有按钮事件
+    function bindEvents() {
+      $('btn-start-quiz').addEventListener('click', () => {
+        engine.reset();
+        switchView('view-quiz');
+        renderQuestion();
+      });
+
+      $('btn-home-atlas').addEventListener('click', () => {
+        openRegionDrawer('sichuan');
+      });
+
+      $('btn-prev-q').addEventListener('click', () => {
+        if (engine.currentIndex > 0) {
+          engine.currentIndex -= 1;
+          renderQuestion();
+        }
+      });
+
+      $('btn-refresh-q').addEventListener('click', () => {
+        if (engine.refreshCurrent()) {
+          navigator.vibrate?.(10);
+          renderQuestion();
+          showToast('已为你换上 4 道全新不撞车的菜');
+        }
+      });
+
+      $('btn-open-report').addEventListener('click', () => {
+        $('modal-reveal').classList.add('hidden');
+        renderFullReport();
+        switchView('view-report');
+      });
+
+      const restartQuiz = () => {
+        engine.reset();
+        switchView('view-quiz');
+        renderQuestion();
+      };
+      $('btn-report-retry-top').addEventListener('click', restartQuiz);
+      $('btn-retry-bottom').addEventListener('click', restartQuiz);
+      $('btn-report-home').addEventListener('click', () => switchView('view-home'));
+
+      $('btn-close-drawer').addEventListener('click', closeRegionDrawer);
+      $('drawer-backdrop').addEventListener('click', closeRegionDrawer);
+
+      $('btn-gen-poster').addEventListener('click', () => {
+        if (!currentReport) return;
+        const dataUrl = generatePosterDataURL(currentReport);
+        $('poster-img').src = dataUrl;
+        $('modal-poster').classList.remove('hidden');
+      });
+
+      $('btn-close-poster').addEventListener('click', () => {
+        $('modal-poster').classList.add('hidden');
+      });
+
+      $('btn-download-poster').addEventListener('click', () => {
+        const a = document.createElement('a');
+        a.href = $('poster-img').src;
+        a.download = `我的胃籍-${currentReport ? currentReport.top1.region.name : '江湖胃'}.png`;
+        a.click();
+        showToast('海报已开始下载');
+      });
+
+      $('btn-share-friend').addEventListener('click', shareChallenge);
+    }
+
+    // 初始化
+    window.addEventListener('DOMContentLoaded', () => {
+      parseShareHash();
+      updateUnlockCounters();
+      bindEvents();
+    });
+  </script>
+</body>
+</html>
